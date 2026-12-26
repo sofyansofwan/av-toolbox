@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- =====================================================================
+       SEO METADATA (Utility-first visible copy, connected author graph)
+       ===================================================================== -->
+  <title>AV Toolbox — Audiovisual Calculators &amp; Field Guides</title>
+  <meta name="description" content="Practical audiovisual engineering calculators and field notes for screen dimensions, 4/6/8 viewing distances, projector throw ratios, distributed ceiling audio, amplifier headroom, and SPL distance loss. Designed by Sofyan Sofwan." />
+  <meta name="author" content="Sofyan Sofwan" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://avtools.cc/" />
+
+  <!-- Open Graph / Link Previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://avtools.cc/" />
+  <meta property="og:title" content="AV Toolbox — Audiovisual Calculators &amp; Field Guides" />
+  <meta property="og:description" content="Six core video and audio engineering calculators with practical field guides and open mathematical derivations." />
+  <meta property="og:site_name" content="AV Toolbox" />
+
+  <!-- Structured Data for Google Search (Connects avtools.cc <-> sofyansofwan.com) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AV Toolbox",
+    "url": "https://avtools.cc/",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "All",
+    "description": "Audiovisual system design calculators and engineering field guides covering display geometry, 4/6/8 viewing distances, optical throw ratios, distributed ceiling audio, amplifier headroom, and SPL attenuation.",
+    "author": {
+      "@type": "Person",
+      "name": "Sofyan Sofwan",
+      "url": "https://sofyansofwan.com/",
+      "sameAs": [
+        "https://sofyansofwan.com/",
+        "https://www.linkedin.com/in/sofyan-sofwan"
+      ]
+    }
+  }
+  </script>
+
+  <!-- Fonts: Newsreader (Editorial Serif), Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            /* Classic Light: Crisp Archival Rag Paper, Letterpress Ink & Venetian Carmine */
+            canvasLight: '#EAE7E0',
+            sheetLight: '#FCFBF8',
+            surfaceLight: '#F2EFE9',
+            lineLight: '#DFDCD3',
+            inkLight: '#141518',
+            subLight: '#4A4D53',
+            mutedLight: '#787B82',
+            accentLight: '#9E2B23',
+
+            /* Artsy Noir Dark: Pure Black Frame, Velvet Obsidian, Chalk Bone & Gallery Vermilion */
+            canvasDark: '#000000',
+            sheetDark: '#08080A',
+            surfaceDark: '#121216',
+            lineDark: '#1D1D23',
+            inkDark: '#F3F0EA',
+            subDark: '#9E9B94',
+            mutedDark: '#66635D',
+            accentDark: '#E2553B'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'Times New Roman', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle gallery ambient wash & ultra-fine matte print grain */
+    .sheet-atmosphere {
+      background-image: radial-gradient(850px circle at 10% 6%, rgba(158, 43, 35, 0.03), transparent 60%);
+    }
+    .dark .sheet-atmosphere {
+      background-image: radial-gradient(850px circle at 10% 6%, rgba(226, 85, 59, 0.055), transparent 62%);
+    }
+    .matte-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body class="bg-canvasLight dark:bg-canvasDark text-inkLight dark:text-inkDark font-sans antialiased selection:bg-accentLight/15 dark:selection:bg-accentDark/25 min-h-screen p-2 sm:p-4 lg:p-6 transition-colors duration-300 relative">
+
+  <!-- Tactile matte paper / film grain overlay -->
+  <div aria-hidden="true" class="matte-grain pointer-events-none fixed inset-0 z-50 opacity-[0.025] dark:opacity-[0.035] mix-blend-overlay"></div>
+
+  <!-- Minimal Monograph Notification Toast (No alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="bg-sheetLight dark:bg-surfaceDark text-inkLight dark:text-inkDark px-4 py-2.5 rounded-md border border-lineLight dark:border-lineDark shadow-md font-mono text-[11px] flex items-center gap-2.5">
+      <span class="w-1.5 h-1.5 rounded-full bg-accentLight dark:bg-accentDark"></span>
+      <span id="toast-msg">Copied specification</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ARCHITECTURAL SHEET FRAME
+       ===================================================================== -->
+  <div class="sheet-atmosphere max-w-6xl mx-auto min-h-[calc(100vh-1rem)] sm:min-h-[calc(100vh-2rem)] lg:min-h-[calc(100vh-3rem)] rounded-lg bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark shadow-sm dark:shadow-none flex flex-col justify-between transition-colors duration-300">
+
+    <!-- ===================================================================
+         TOP TECHNICAL HEADER STRIP
+         =================================================================== -->
+    <header class="border-b border-lineLight dark:border-lineDark px-4 sm:px-8 lg:px-10 h-12 flex items-center justify-between text-xs gap-2">
+      <div class="flex items-center gap-2.5 font-mono text-[11px] text-mutedLight dark:text-mutedDark">
+        <button type="button" onclick="switchTool('overview')" class="text-inkLight dark:text-inkDark font-medium tracking-wide hover:text-accentLight dark:hover:text-accentDark transition-colors">
+          AVTOOLS.CC
+        </button>
+        <span class="hidden sm:inline">·</span>
+        <span class="hidden sm:inline">AUDIOVISUAL REFERENCE</span>
+      </div>
+
+      <div class="flex items-center gap-2.5 sm:gap-3.5">
+        <!-- Unit Selector: SI (m) / IMP (ft) -->
+        <div role="group" aria-label="Measurement units" class="inline-flex items-center rounded-md bg-surfaceLight/80 dark:bg-surfaceDark p-0.5 border border-lineLight/80 dark:border-lineDark font-mono text-[11px]">
+          <button type="button" id="btn-unit-metric" onclick="setGlobalUnit('metric')" class="px-2 py-0.5 rounded-[5px] transition-colors">
+            SI (m)
+          </button>
+          <button type="button" id="btn-unit-imperial" onclick="setGlobalUnit('imperial')" class="px-2 py-0.5 rounded-[5px] transition-colors">
+            IMP (ft)
+          </button>
+        </div>
+
+        <span class="text-lineLight dark:text-lineDark hidden xs:inline">|</span>
+
+        <!-- Dual Theme Selector: Noir (Black Artsy) / Classic (Light Archival) -->
+        <div role="group" aria-label="Colour theme" class="inline-flex items-center rounded-md bg-surfaceLight/80 dark:bg-surfaceDark p-0.5 border border-lineLight/80 dark:border-lineDark font-mono text-[11px]">
+          <button type="button" id="btnNoir" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[5px] transition-colors">
+            <span id="dotNoir" class="w-1.5 h-1.5 rounded-full"></span>
+            <span>Noir</span>
+          </button>
+          <button type="button" id="btnClassic" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[5px] transition-colors">
+            <span id="dotClassic" class="w-1.5 h-1.5 rounded-full"></span>
+            <span>Classic</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         TWO-PANE EDITORIAL MONOGRAPH GRID
+         =================================================================== -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- =================================================================
+           LEFT PANE: STICKY IDENTITY & CALCULATOR INDEX
+           ================================================================= -->
+      <aside class="lg:col-span-4 xl:col-span-3 border-b lg:border-b-0 lg:border-r border-lineLight dark:border-lineDark p-5 sm:p-8 lg:p-10">
+        <div class="lg:sticky lg:top-10 flex flex-col justify-between lg:min-h-[calc(100vh-11rem)] gap-6">
+
+          <div>
+            <button type="button" onclick="switchTool('overview')" class="text-left group block">
+              <h1 class="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.025em] text-inkLight dark:text-inkDark leading-[1.06] group-hover:text-accentLight dark:group-hover:text-accentDark transition-colors">
+                AV Toolbox
+              </h1>
+              <p class="mt-2 font-serif italic text-[15px] sm:text-base text-subLight dark:text-subDark">
+                Calculations &amp; Field Notes
+              </p>
+            </button>
+
+            <!-- Mobile Scrollable Pill Navigation -->
+            <nav aria-label="Mobile calculator selector" class="lg:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-5 pt-4 border-t border-lineLight/70 dark:border-lineDark/70 font-mono text-[11px]">
+              <button type="button" onclick="switchTool('overview')" data-mob="overview" class="mob-tab shrink-0 px-2.5 py-1.5 rounded-md border transition-colors">Index</button>
+              <button type="button" onclick="switchTool('screen-size')" data-mob="screen-size" class="mob-tab shrink-0 px-2.5 py-1.5 rounded-md border transition-colors">Screen Size</button>
+              <button type="button" onclick="switchTool('rule-468')" data-mob="rule-468" class="mob-tab shrink-0 px-2.5 py-1.5 rounded-md border transition-colors">4/6/8 Rule</button>
+              <button type="button" onclick="switchTool('throw-distance')" data-mob="throw-distance" class="mob-tab shrink-0 px-2.5 py-1.5 rounded-md border transition-colors">Throw Ratio</button>
+              <button type="button" onclick="switchTool('distributed-audio')" data-mob="distributed-audio" class="mob-tab shrink-0 px-2.5 py-1.5 rounded-md border transition-colors">Ceiling Audio</button>
+              <button type="button" onclick="switchTool('amp-power')" data-mob="amp-power" class="mob-tab shrink-0 px-2.5 py-1.5 rounded-md border transition-colors">Amp Power</button>
+              <button type="button" onclick="switchTool('spl-distance')" data-mob="spl-distance" class="mob-tab shrink-0 px-2.5 py-1.5 rounded-md border transition-colors">SPL Decay</button>
+            </nav>
+
+            <!-- Desktop Hairline Index Navigation -->
+            <nav aria-label="Calculator index" class="hidden lg:flex flex-col gap-6 mt-10">
+              <div>
+                <button type="button" onclick="switchTool('overview')" data-nav="overview" class="rail-item group flex items-center gap-3 text-xs py-1 w-full text-left transition-colors">
+                  <span class="rail-bar h-px transition-all duration-300"></span>
+                  <span>Overview</span>
+                </button>
+              </div>
+
+              <div class="space-y-2">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                  Video
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <button type="button" onclick="switchTool('screen-size')" data-nav="screen-size" class="rail-item group flex items-center gap-3 text-xs py-1 w-full text-left transition-colors">
+                    <span class="rail-bar h-px transition-all duration-300"></span>
+                    <span>Screen Size</span>
+                  </button>
+                  <button type="button" onclick="switchTool('rule-468')" data-nav="rule-468" class="rail-item group flex items-center gap-3 text-xs py-1 w-full text-left transition-colors">
+                    <span class="rail-bar h-px transition-all duration-300"></span>
+                    <span>4/6/8 Viewing Rule</span>
+                  </button>
+                  <button type="button" onclick="switchTool('throw-distance')" data-nav="throw-distance" class="rail-item group flex items-center gap-3 text-xs py-1 w-full text-left transition-colors">
+                    <span class="rail-bar h-px transition-all duration-300"></span>
+                    <span>Throw Distance</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                  Audio
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <button type="button" onclick="switchTool('distributed-audio')" data-nav="distributed-audio" class="rail-item group flex items-center gap-3 text-xs py-1 w-full text-left transition-colors">
+                    <span class="rail-bar h-px transition-all duration-300"></span>
+                    <span>Distributed Audio</span>
+                  </button>
+                  <button type="button" onclick="switchTool('amp-power')" data-nav="amp-power" class="rail-item group flex items-center gap-3 text-xs py-1 w-full text-left transition-colors">
+                    <span class="rail-bar h-px transition-all duration-300"></span>
+                    <span>Amplifier Requirement</span>
+                  </button>
+                  <button type="button" onclick="switchTool('spl-distance')" data-nav="spl-distance" class="rail-item group flex items-center gap-3 text-xs py-1 w-full text-left transition-colors">
+                    <span class="rail-bar h-px transition-all duration-300"></span>
+                    <span>SPL vs Distance</span>
+                  </button>
+                </div>
+              </div>
+            </nav>
+          </div>
+
+          <!-- Desktop Bottom Scale Indicator -->
+          <div class="hidden lg:flex items-center justify-between pt-6 border-t border-lineLight/70 dark:border-lineDark/70 font-mono text-[11px] text-mutedLight dark:text-mutedDark">
+            <span>6 Instruments</span>
+            <span id="rail-unit-label">Metric · m</span>
+          </div>
+
+        </div>
+      </aside>
+
+      <!-- =================================================================
+           RIGHT PANE: EDITORIAL CALCULATOR & LESSON STREAM
+           ================================================================= -->
+      <main class="lg:col-span-8 xl:col-span-9 p-5 sm:p-8 lg:p-12 xl:p-14">
+
+        <!-- ===============================================================
+             00 · OVERVIEW INDEX
+             =============================================================== -->
+        <section id="view-overview" class="tool-section space-y-12">
+          <div class="space-y-4 max-w-2xl">
+            <p class="font-serif text-xl sm:text-[23px] text-inkLight dark:text-inkDark leading-[1.52] tracking-[-0.01em]">
+              A focused reference of the six audiovisual calculations used most often during room planning, site surveys, and design reviews—paired with practical field guides and the underlying equations.
+            </p>
+            <p class="text-sm text-subLight dark:text-subDark leading-[1.75]">
+              Select an instrument below to calculate display geometry, viewing distances, optical throw windows, ceiling speaker layouts, amplifier headroom, or direct-field SPL attenuation.
+            </p>
+          </div>
+
+          <!-- Video Index List -->
+          <div class="pt-8 border-t border-lineLight dark:border-lineDark">
+            <h2 class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark mb-5">
+              Video &amp; Optics
+            </h2>
+
+            <div class="group/list divide-y divide-lineLight/80 dark:divide-lineDark/80">
+              <button type="button" onclick="switchTool('screen-size')" class="w-full text-left py-4 first:pt-0 sm:grid sm:grid-cols-12 sm:gap-6 items-baseline transition-opacity duration-200 group-hover/list:opacity-45 hover:!opacity-100">
+                <div class="sm:col-span-4 text-sm font-medium text-inkLight dark:text-inkDark flex items-center gap-2 mb-1 sm:mb-0">
+                  <span>Screen Size Calculator</span>
+                  <span class="text-accentLight dark:text-accentDark text-xs">↗</span>
+                </div>
+                <div class="sm:col-span-5 text-sm text-subLight dark:text-subDark leading-relaxed">
+                  Bi-directional cm and inch dimension matrix for 16:9, 21:9, 16:10, and custom aspect ratios.
+                </div>
+                <div id="dash-v1" class="sm:col-span-3 font-mono text-[11px] text-mutedLight dark:text-mutedDark sm:text-right mt-1.5 sm:mt-0 tabular-nums">
+                  75" · 166.0 × 93.4 cm
+                </div>
+              </button>
+
+              <button type="button" onclick="switchTool('rule-468')" class="w-full text-left py-4 sm:grid sm:grid-cols-12 sm:gap-6 items-baseline transition-opacity duration-200 group-hover/list:opacity-45 hover:!opacity-100">
+                <div class="sm:col-span-4 text-sm font-medium text-inkLight dark:text-inkDark flex items-center gap-2 mb-1 sm:mb-0">
+                  <span>4/6/8 Viewing Rule</span>
+                  <span class="text-accentLight dark:text-accentDark text-xs">↗</span>
+                </div>
+                <div class="sm:col-span-5 text-sm text-subLight dark:text-subDark leading-relaxed">
+                  Match active image height to room depth across analytical (4×), presentation (6×), and general video (8×) zones.
+                </div>
+                <div id="dash-v2" class="sm:col-span-3 font-mono text-[11px] text-mutedLight dark:text-mutedDark sm:text-right mt-1.5 sm:mt-0 tabular-nums">
+                  6× · 80" diag
+                </div>
+              </button>
+
+              <button type="button" onclick="switchTool('throw-distance')" class="w-full text-left py-4 last:pb-0 sm:grid sm:grid-cols-12 sm:gap-6 items-baseline transition-opacity duration-200 group-hover/list:opacity-45 hover:!opacity-100">
+                <div class="sm:col-span-4 text-sm font-medium text-inkLight dark:text-inkDark flex items-center gap-2 mb-1 sm:mb-0">
+                  <span>Throw Distance</span>
+                  <span class="text-accentLight dark:text-accentDark text-xs">↗</span>
+                </div>
+                <div class="sm:col-span-5 text-sm text-subLight dark:text-subDark leading-relaxed">
+                  Solve for projector lens-to-screen mounting range, required zoom ratio, or resulting image width.
+                </div>
+                <div id="dash-v3" class="sm:col-span-3 font-mono text-[11px] text-mutedLight dark:text-mutedDark sm:text-right mt-1.5 sm:mt-0 tabular-nums">
+                  3.19 – 4.78 m
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Audio Index List -->
+          <div class="pt-8 border-t border-lineLight dark:border-lineDark">
+            <h2 class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark mb-5">
+              Audio &amp; Electroacoustics
+            </h2>
+
+            <div class="group/list divide-y divide-lineLight/80 dark:divide-lineDark/80">
+              <button type="button" onclick="switchTool('distributed-audio')" class="w-full text-left py-4 first:pt-0 sm:grid sm:grid-cols-12 sm:gap-6 items-baseline transition-opacity duration-200 group-hover/list:opacity-45 hover:!opacity-100">
+                <div class="sm:col-span-4 text-sm font-medium text-inkLight dark:text-inkDark flex items-center gap-2 mb-1 sm:mb-0">
+                  <span>Distributed Audio</span>
+                  <span class="text-accentLight dark:text-accentDark text-xs">↗</span>
+                </div>
+                <div class="sm:col-span-5 text-sm text-subLight dark:text-subDark leading-relaxed">
+                  Ear-height conical ceiling coverage, reflected ceiling grid count, and 70V/100V transformer tap sizing.
+                </div>
+                <div id="dash-a1" class="sm:col-span-3 font-mono text-[11px] text-mutedLight dark:text-mutedDark sm:text-right mt-1.5 sm:mt-0 tabular-nums">
+                  6 spk · 57 W min
+                </div>
+              </button>
+
+              <button type="button" onclick="switchTool('amp-power')" class="w-full text-left py-4 sm:grid sm:grid-cols-12 sm:gap-6 items-baseline transition-opacity duration-200 group-hover/list:opacity-45 hover:!opacity-100">
+                <div class="sm:col-span-4 text-sm font-medium text-inkLight dark:text-inkDark flex items-center gap-2 mb-1 sm:mb-0">
+                  <span>Amplifier Requirement</span>
+                  <span class="text-accentLight dark:text-accentDark text-xs">↗</span>
+                </div>
+                <div class="sm:col-span-5 text-sm text-subLight dark:text-subDark leading-relaxed">
+                  Continuous and transient crest-factor wattage for target listener SPL, with parallel impedance checks.
+                </div>
+                <div id="dash-a2" class="sm:col-span-3 font-mono text-[11px] text-mutedLight dark:text-mutedDark sm:text-right mt-1.5 sm:mt-0 tabular-nums">
+                  102 W peak @ 8.0 Ω
+                </div>
+              </button>
+
+              <button type="button" onclick="switchTool('spl-distance')" class="w-full text-left py-4 last:pb-0 sm:grid sm:grid-cols-12 sm:gap-6 items-baseline transition-opacity duration-200 group-hover/list:opacity-45 hover:!opacity-100">
+                <div class="sm:col-span-4 text-sm font-medium text-inkLight dark:text-inkDark flex items-center gap-2 mb-1 sm:mb-0">
+                  <span>SPL vs Distance</span>
+                  <span class="text-accentLight dark:text-accentDark text-xs">↗</span>
+                </div>
+                <div class="sm:col-span-5 text-sm text-subLight dark:text-subDark leading-relaxed">
+                  Inverse-square sound pressure attenuation over throw distance and speech SNR above room noise floor.
+                </div>
+                <div id="dash-a3" class="sm:col-span-3 font-mono text-[11px] text-mutedLight dark:text-mutedDark sm:text-right mt-1.5 sm:mt-0 tabular-nums">
+                  83.8 dB · SNR +41.8
+                </div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             VIDEO 01 · SCREEN SIZE CALCULATOR
+             =============================================================== -->
+        <section id="view-screen-size" class="tool-section hidden space-y-12">
+          <!-- Header -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-lineLight dark:border-lineDark">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                Video · 01
+              </div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-normal tracking-[-0.02em] mt-1">
+                Screen Size Calculator
+              </h2>
+              <p class="text-sm text-subLight dark:text-subDark mt-1.5 max-w-xl">
+                Choose an aspect ratio, then enter any single known measurement—diagonal, width, or height in centimetres or inches—to solve the remaining dimensions immediately.
+              </p>
+            </div>
+            <button type="button" onclick="copySummary('screen-size')" class="self-start sm:self-auto shrink-0 font-mono text-[11px] px-3 py-1.5 rounded-md border border-lineLight dark:border-lineDark bg-surfaceLight/70 dark:bg-surfaceDark hover:border-accentLight dark:hover:border-accentDark transition-colors">
+              Copy spec ↗
+            </button>
+          </div>
+
+          <!-- Calculator Workbench -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+            <div class="xl:col-span-7 space-y-6">
+              <!-- 1. Choose Aspect Ratio -->
+              <div class="p-5 rounded-lg bg-surfaceLight/55 dark:bg-surfaceDark/80 border border-lineLight dark:border-lineDark space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">1. Aspect Ratio</span>
+                  <span id="ss-res-badge" class="font-mono text-[11px] text-subLight dark:text-subDark">3840 × 2160 (4K UHD)</span>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                  <input id="ss-ar-w" type="number" inputmode="decimal" step="any" value="16" oninput="onScreenAspectInput()" aria-label="Aspect ratio width" class="w-20 px-3 py-1.5 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm text-center" />
+                  <span class="font-mono text-mutedLight dark:text-mutedDark">:</span>
+                  <input id="ss-ar-h" type="number" inputmode="decimal" step="any" value="9" oninput="onScreenAspectInput()" aria-label="Aspect ratio height" class="w-20 px-3 py-1.5 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm text-center" />
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1">
+                  <button type="button" onclick="setScreenPreset(16, 9, 3840, 2160, '3840 × 2160 (4K UHD)')" class="px-2.5 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark hover:border-accentLight dark:hover:border-accentDark text-left transition-colors">
+                    <div class="text-xs font-medium">4K UHD</div>
+                    <div class="font-mono text-[10px] text-mutedLight dark:text-mutedDark">16:9</div>
+                  </button>
+                  <button type="button" onclick="setScreenPreset(16, 9, 1920, 1080, '1920 × 1080 (Full HD)')" class="px-2.5 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark hover:border-accentLight dark:hover:border-accentDark text-left transition-colors">
+                    <div class="text-xs font-medium">Full HD</div>
+                    <div class="font-mono text-[10px] text-mutedLight dark:text-mutedDark">16:9</div>
+                  </button>
+                  <button type="button" onclick="setScreenPreset(16, 10, 1920, 1200, '1920 × 1200 (WUXGA)')" class="px-2.5 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark hover:border-accentLight dark:hover:border-accentDark text-left transition-colors">
+                    <div class="text-xs font-medium">WUXGA</div>
+                    <div class="font-mono text-[10px] text-mutedLight dark:text-mutedDark">16:10</div>
+                  </button>
+                  <button type="button" onclick="setScreenPreset(21, 9, 3440, 1440, '3440 × 1440 (Ultrawide)')" class="px-2.5 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark hover:border-accentLight dark:hover:border-accentDark text-left transition-colors">
+                    <div class="text-xs font-medium">MTR 21:9</div>
+                    <div class="font-mono text-[10px] text-mutedLight dark:text-mutedDark">21:9</div>
+                  </button>
+                  <button type="button" onclick="setScreenPreset(2.39, 1, 0, 0, 'Anamorphic (2.39:1)')" class="px-2.5 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark hover:border-accentLight dark:hover:border-accentDark text-left transition-colors">
+                    <div class="text-xs font-medium">Anamorphic</div>
+                    <div class="font-mono text-[10px] text-mutedLight dark:text-mutedDark">2.39:1</div>
+                  </button>
+                  <button type="button" onclick="setScreenPreset(4, 3, 1024, 768, 'NTSC / PAL (4:3)')" class="px-2.5 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark hover:border-accentLight dark:hover:border-accentDark text-left transition-colors">
+                    <div class="text-xs font-medium">NTSC / PAL</div>
+                    <div class="font-mono text-[10px] text-mutedLight dark:text-mutedDark">4:3</div>
+                  </button>
+                  <button type="button" onclick="setScreenPreset(32, 9, 5120, 1440, '5120 × 1440 (32:9)')" class="px-2.5 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark hover:border-accentLight dark:hover:border-accentDark text-left transition-colors">
+                    <div class="text-xs font-medium">Super UW</div>
+                    <div class="font-mono text-[10px] text-mutedLight dark:text-mutedDark">32:9</div>
+                  </button>
+                  <button type="button" onclick="setScreenPreset(1, 1, 0, 0, 'Square LED (1:1)')" class="px-2.5 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark hover:border-accentLight dark:hover:border-accentDark text-left transition-colors">
+                    <div class="text-xs font-medium">Square LED</div>
+                    <div class="font-mono text-[10px] text-mutedLight dark:text-mutedDark">1:1</div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 2. Bi-directional Dimensions -->
+              <div class="p-5 rounded-lg bg-surfaceLight/55 dark:bg-surfaceDark/80 border border-lineLight dark:border-lineDark space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">2. Dimensions (Type in any box)</span>
+                  <div class="flex flex-wrap gap-1 font-mono text-[11px]">
+                    <button type="button" onclick="setQuickDiagonal(55)" class="px-2 py-0.5 rounded border border-lineLight dark:border-lineDark hover:border-accentLight dark:hover:border-accentDark">55"</button>
+                    <button type="button" onclick="setQuickDiagonal(65)" class="px-2 py-0.5 rounded border border-lineLight dark:border-lineDark hover:border-accentLight dark:hover:border-accentDark">65"</button>
+                    <button type="button" onclick="setQuickDiagonal(75)" class="px-2 py-0.5 rounded border border-lineLight dark:border-lineDark hover:border-accentLight dark:hover:border-accentDark">75"</button>
+                    <button type="button" onclick="setQuickDiagonal(86)" class="px-2 py-0.5 rounded border border-lineLight dark:border-lineDark hover:border-accentLight dark:hover:border-accentDark">86"</button>
+                    <button type="button" onclick="setQuickDiagonal(98)" class="px-2 py-0.5 rounded border border-lineLight dark:border-lineDark hover:border-accentLight dark:hover:border-accentDark">98"</button>
+                    <button type="button" onclick="setQuickDiagonal(110)" class="px-2 py-0.5 rounded border border-lineLight dark:border-lineDark hover:border-accentLight dark:hover:border-accentDark">110"</button>
+                    <button type="button" onclick="setQuickDiagonal(136)" class="px-2 py-0.5 rounded border border-lineLight dark:border-lineDark hover:border-accentLight dark:hover:border-accentDark">136"</button>
+                  </div>
+                </div>
+
+                <div class="space-y-3">
+                  <!-- Diagonal -->
+                  <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2">
+                    <label class="sm:col-span-3 text-xs font-medium text-subLight dark:text-subDark">Diagonal</label>
+                    <div class="sm:col-span-9 grid grid-cols-2 gap-2.5">
+                      <div class="relative">
+                        <input id="ss-diag-cm" type="number" inputmode="decimal" step="any" oninput="calcScreenFrom('diag-cm')" aria-label="Diagonal cm" class="w-full pl-3 pr-10 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm tabular-nums" />
+                        <span class="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[11px] text-mutedLight dark:text-mutedDark">cm</span>
+                      </div>
+                      <div class="relative">
+                        <input id="ss-diag-in" type="number" inputmode="decimal" step="any" value="75" oninput="calcScreenFrom('diag-in')" aria-label="Diagonal inches" class="w-full pl-3 pr-10 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm tabular-nums" />
+                        <span class="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[11px] text-mutedLight dark:text-mutedDark">in</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Width -->
+                  <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2">
+                    <label class="sm:col-span-3 text-xs font-medium text-subLight dark:text-subDark">Width</label>
+                    <div class="sm:col-span-9 grid grid-cols-2 gap-2.5">
+                      <div class="relative">
+                        <input id="ss-width-cm" type="number" inputmode="decimal" step="any" oninput="calcScreenFrom('width-cm')" aria-label="Width cm" class="w-full pl-3 pr-10 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm tabular-nums" />
+                        <span class="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[11px] text-mutedLight dark:text-mutedDark">cm</span>
+                      </div>
+                      <div class="relative">
+                        <input id="ss-width-in" type="number" inputmode="decimal" step="any" oninput="calcScreenFrom('width-in')" aria-label="Width inches" class="w-full pl-3 pr-10 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm tabular-nums" />
+                        <span class="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[11px] text-mutedLight dark:text-mutedDark">in</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Height -->
+                  <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2">
+                    <label class="sm:col-span-3 text-xs font-medium text-subLight dark:text-subDark">Height</label>
+                    <div class="sm:col-span-9 grid grid-cols-2 gap-2.5">
+                      <div class="relative">
+                        <input id="ss-height-cm" type="number" inputmode="decimal" step="any" oninput="calcScreenFrom('height-cm')" aria-label="Height cm" class="w-full pl-3 pr-10 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm tabular-nums" />
+                        <span class="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[11px] text-mutedLight dark:text-mutedDark">cm</span>
+                      </div>
+                      <div class="relative">
+                        <input id="ss-height-in" type="number" inputmode="decimal" step="any" oninput="calcScreenFrom('height-in')" aria-label="Height inches" class="w-full pl-3 pr-10 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm tabular-nums" />
+                        <span class="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[11px] text-mutedLight dark:text-mutedDark">in</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Elevation Diagram & Spec Readout -->
+            <div class="xl:col-span-5 flex flex-col justify-between gap-4 p-5 rounded-lg bg-surfaceLight/55 dark:bg-surfaceDark/80 border border-lineLight dark:border-lineDark">
+              <div>
+                <div class="flex items-center justify-between font-mono text-[11px] text-mutedLight dark:text-mutedDark mb-3">
+                  <span>SCALE · 1.70m PERSON</span>
+                  <span id="ss-ratio-readout">1.78 : 1</span>
+                </div>
+                <div class="w-full h-52 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark p-2 flex items-center justify-center">
+                  <svg id="ss-svg" viewBox="0 0 360 210" class="w-full h-full"></svg>
+                </div>
+              </div>
+
+              <dl class="divide-y divide-lineLight/80 dark:divide-lineDark/80 text-xs">
+                <div class="py-2 flex justify-between gap-3">
+                  <dt class="text-mutedLight dark:text-mutedDark">CAD Millimetres</dt>
+                  <dd id="ss-mm-out" class="font-mono tabular-nums text-inkLight dark:text-inkDark">1660 × 934 mm</dd>
+                </div>
+                <div class="py-2 flex justify-between gap-3">
+                  <dt class="text-mutedLight dark:text-mutedDark">Metres / Feet</dt>
+                  <dd id="ss-mft-out" class="font-mono tabular-nums text-inkLight dark:text-inkDark">1.66×0.93m (5.4×3.1ft)</dd>
+                </div>
+                <div class="py-2 flex justify-between gap-3">
+                  <dt class="text-mutedLight dark:text-mutedDark">Active Area</dt>
+                  <dd id="ss-area-out" class="font-mono tabular-nums text-inkLight dark:text-inkDark">1.55 m² · 16.69 ft²</dd>
+                </div>
+                <div class="py-2 last:pb-0 flex justify-between gap-3">
+                  <dt class="text-mutedLight dark:text-mutedDark">Density / Pitch</dt>
+                  <dd id="ss-ppi-out" class="font-mono tabular-nums text-accentLight dark:text-accentDark">58.7 PPI (0.43 mm)</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <!-- Guide & Mathematical Lesson -->
+          <div class="pt-8 border-t border-lineLight dark:border-lineDark grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div class="space-y-4">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                How to Use &amp; Field Notes
+              </h3>
+              <div class="divide-y divide-lineLight/70 dark:divide-lineDark/70 text-sm text-subLight dark:text-subDark leading-relaxed">
+                <p class="py-3 first:pt-0"><strong class="text-inkLight dark:text-inkDark font-medium">Set aspect ratio first.</strong> Use <span class="font-mono text-xs">16:9</span> for standard commercial displays, <span class="font-mono text-xs">21:9</span> for ultrawide Front Row layouts, or enter custom cabinet proportions for direct-view LED walls.</p>
+                <p class="py-3"><strong class="text-inkLight dark:text-inkDark font-medium">Reverse-size from architectural walls.</strong> If a credenza and ceiling bulkhead leave only <span class="font-mono text-xs">115 cm</span> of vertical height, enter <span class="font-mono text-xs">115</span> into Height (cm) to verify the largest commercial diagonal that fits.</p>
+                <p class="py-3 last:pb-0"><strong class="text-inkLight dark:text-inkDark font-medium">Allow for bezels &amp; ventilation.</strong> Calculated values reflect the active image area; add <span class="font-mono text-xs">15–25 mm</span> per side for outer chassis bezels and <span class="font-mono text-xs">50 mm</span> clearance inside recessed niches.</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                The Calculation Behind It
+              </h3>
+              <p class="text-sm text-subLight dark:text-subDark leading-relaxed">
+                A display's diagonal <span class="font-serif italic text-base text-inkLight dark:text-inkDark">D</span> forms the hypotenuse of a right-angled triangle proportional to aspect ratio <span class="font-serif italic text-base text-inkLight dark:text-inkDark">R<sub>w</sub> : R<sub>h</sub></span>. Solving the aspect hypotenuse <span class="font-serif italic text-base text-inkLight dark:text-inkDark">R<sub>d</sub></span> links all dimensions:
+              </p>
+              <div class="p-4 rounded-md bg-surfaceLight/70 dark:bg-surfaceDark border border-lineLight dark:border-lineDark font-mono text-xs text-inkLight dark:text-inkDark space-y-1.5 leading-relaxed">
+                <div>R_d = √(R_w² + R_h²) <span class="text-mutedLight dark:text-mutedDark">// 16:9 → 18.3576</span></div>
+                <div>W   = D × (R_w / R_d) <span class="text-mutedLight dark:text-mutedDark">// D × 0.8716</span></div>
+                <div>H   = D × (R_h / R_d) <span class="text-mutedLight dark:text-mutedDark">// D × 0.4903</span></div>
+                <div class="text-accentLight dark:text-accentDark">1 in = 2.54 cm · Pitch = W_mm / Pixels_W</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             VIDEO 02 · 4/6/8 VIEWING DISTANCE RULE
+             =============================================================== -->
+        <section id="view-rule-468" class="tool-section hidden space-y-12">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-lineLight dark:border-lineDark">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                Video · 02
+              </div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-normal tracking-[-0.02em] mt-1">
+                4/6/8 Viewing Distance Calculator
+              </h2>
+              <p class="text-sm text-subLight dark:text-subDark mt-1.5 max-w-xl">
+                Size displays from room depth or check maximum viewing zones based on active image height: 4× for analytical detail, 6× for presentations, and 8× for general video.
+              </p>
+            </div>
+            <button type="button" onclick="copySummary('rule-468')" class="self-start sm:self-auto shrink-0 font-mono text-[11px] px-3 py-1.5 rounded-md border border-lineLight dark:border-lineDark bg-surfaceLight/70 dark:bg-surfaceDark hover:border-accentLight dark:hover:border-accentDark transition-colors">
+              Copy spec ↗
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+            <div class="xl:col-span-6 space-y-5">
+              <div class="p-5 rounded-lg bg-surfaceLight/55 dark:bg-surfaceDark/80 border border-lineLight dark:border-lineDark space-y-4">
+                <div>
+                  <label class="block font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark mb-2">Calculation Mode</label>
+                  <div class="grid grid-cols-2 gap-1 p-0.5 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark font-mono text-[11px]">
+                    <button type="button" onclick="set468Mode('from-room')" id="btn-468-room" class="py-1.5 px-2 rounded-[5px] transition-colors">Room Depth → Screen</button>
+                    <button type="button" onclick="set468Mode('from-screen')" id="btn-468-screen" class="py-1.5 px-2 rounded-[5px] transition-colors">Screen → Max Depth</button>
+                  </div>
+                </div>
+
+                <div id="panel-468-room">
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <label for="r468-dist" class="font-medium text-subLight dark:text-subDark">Furthest Viewer Distance</label>
+                    <span class="unit-dist-label font-mono text-[11px] text-mutedLight dark:text-mutedDark">metres (m)</span>
+                  </div>
+                  <input id="r468-dist" type="number" inputmode="decimal" step="0.1" value="6.0" oninput="calc468()" class="w-full px-3 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                </div>
+
+                <div id="panel-468-screen" class="hidden space-y-2">
+                  <div class="flex justify-between text-xs">
+                    <label for="r468-diag" class="font-medium text-subLight dark:text-subDark">Display Diagonal</label>
+                    <span class="font-mono text-[11px] text-mutedLight dark:text-mutedDark">inches (")</span>
+                  </div>
+                  <input id="r468-diag" type="number" inputmode="decimal" step="1" value="86" oninput="calc468()" class="w-full px-3 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                  <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                    <button type="button" onclick="document.getElementById('r468-diag').value=65;calc468()" class="px-2 py-0.5 rounded border border-lineLight dark:border-lineDark">65"</button>
+                    <button type="button" onclick="document.getElementById('r468-diag').value=75;calc468()" class="px-2 py-0.5 rounded border border-lineLight dark:border-lineDark">75"</button>
+                    <button type="button" onclick="document.getElementById('r468-diag').value=86;calc468()" class="px-2 py-0.5 rounded border border-lineLight dark:border-lineDark">86"</button>
+                    <button type="button" onclick="document.getElementById('r468-diag').value=98;calc468()" class="px-2 py-0.5 rounded border border-lineLight dark:border-lineDark">98"</button>
+                    <button type="button" onclick="document.getElementById('r468-diag').value=120;calc468()" class="px-2 py-0.5 rounded border border-lineLight dark:border-lineDark">120"</button>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="r468-ar" class="block text-xs font-medium text-subLight dark:text-subDark mb-1.5">Aspect Ratio</label>
+                  <select id="r468-ar" onchange="calc468()" class="w-full px-3 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark font-mono text-xs">
+                    <option value="16:9">16:9 · Standard Commercial</option>
+                    <option value="21:9">21:9 · Ultrawide Front Row</option>
+                    <option value="16:10">16:10 · WUXGA Projection</option>
+                    <option value="4:3">4:3 · Legacy Format</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 4x / 6x / 8x Readout Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="p-3.5 rounded-lg bg-surfaceLight/55 dark:bg-surfaceDark/80 border border-lineLight dark:border-lineDark">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-mutedLight dark:text-mutedDark">4× Analytical</div>
+                  <div id="r468-out-4" class="font-mono text-lg font-medium mt-1 tabular-nums">--</div>
+                  <div id="r468-sub-4" class="font-mono text-[11px] text-subLight dark:text-subDark mt-0.5">CAD / Data</div>
+                </div>
+                <div class="p-3.5 rounded-lg bg-surfaceLight/80 dark:bg-surfaceDark border border-accentLight/60 dark:border-accentDark/60">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-accentLight dark:text-accentDark">6× Presentation</div>
+                  <div id="r468-out-6" class="font-mono text-lg font-medium mt-1 tabular-nums">--</div>
+                  <div id="r468-sub-6" class="font-mono text-[11px] text-subLight dark:text-subDark mt-0.5">Boardroom Std</div>
+                </div>
+                <div class="p-3.5 rounded-lg bg-surfaceLight/55 dark:bg-surfaceDark/80 border border-lineLight dark:border-lineDark">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-mutedLight dark:text-mutedDark">8× General Video</div>
+                  <div id="r468-out-8" class="font-mono text-lg font-medium mt-1 tabular-nums">--</div>
+                  <div id="r468-sub-8" class="font-mono text-[11px] text-subLight dark:text-subDark mt-0.5">Video / Townhall</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Viewing Zone Plan Diagram -->
+            <div class="xl:col-span-6 p-5 rounded-lg bg-surfaceLight/55 dark:bg-surfaceDark/80 border border-lineLight dark:border-lineDark flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between font-mono text-[11px] text-mutedLight dark:text-mutedDark">
+                <span>PLAN · VIEWING ZONES</span>
+                <span id="r468-closest">Min 1st row: 1.5 m</span>
+              </div>
+              <div class="w-full h-56 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark p-2 flex items-center justify-center">
+                <svg id="r468-svg" viewBox="0 0 420 210" class="w-full h-full"></svg>
+              </div>
+              <div id="r468-rec-banner" class="text-xs text-subLight dark:text-subDark leading-relaxed pt-2 border-t border-lineLight/70 dark:border-lineDark/70"></div>
+            </div>
+          </div>
+
+          <!-- Guide & Mathematical Lesson -->
+          <div class="pt-8 border-t border-lineLight dark:border-lineDark grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div class="space-y-4">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                How to Use &amp; Field Notes
+              </h3>
+              <div class="divide-y divide-lineLight/70 dark:divide-lineDark/70 text-sm text-subLight dark:text-subDark leading-relaxed">
+                <p class="py-3 first:pt-0"><strong class="text-inkLight dark:text-inkDark font-medium">4× for fine inspection.</strong> Specify 4× image height for control rooms, engineering CAD reviews, and financial spreadsheets where small 8–10pt characters must remain legible at the back row.</p>
+                <p class="py-3"><strong class="text-inkLight dark:text-inkDark font-medium">6× for standard meetings.</strong> Use 6× as the baseline for corporate boardrooms, classrooms, and video conferencing rooms sharing slides and documents.</p>
+                <p class="py-3 last:pb-0"><strong class="text-inkLight dark:text-inkDark font-medium">Watch 21:9 height vs diagonal.</strong> A <span class="font-mono text-xs">105" 21:9</span> ultrawide panel shares almost the exact same vertical height as an <span class="font-mono text-xs">86" 16:9</span> display—always size legibility by image height rather than diagonal.</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                The Calculation Behind It
+              </h3>
+              <p class="text-sm text-subLight dark:text-subDark leading-relaxed">
+                Human visual acuity resolves characters by the vertical angle subtended at the eye. Consequently, both the 4/6/8 rule and AVIXA DISCAS anchor viewing distance <span class="font-serif italic text-base text-inkLight dark:text-inkDark">D<sub>max</sub></span> directly to active image height <span class="font-serif italic text-base text-inkLight dark:text-inkDark">H</span>:
+              </p>
+              <div class="p-4 rounded-md bg-surfaceLight/70 dark:bg-surfaceDark border border-lineLight dark:border-lineDark font-mono text-xs text-inkLight dark:text-inkDark space-y-1.5 leading-relaxed">
+                <div>H_min = D_furthest / Factor <span class="text-mutedLight dark:text-mutedDark">// Factor ∈ {4, 6, 8}</span></div>
+                <div>D_max = H × Factor</div>
+                <div>Diag (16:9) = H / 0.4903</div>
+                <div class="text-accentLight dark:text-accentDark">Diag (21:9) = H / 0.3939</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             VIDEO 03 · PROJECTION THROW DISTANCE
+             =============================================================== -->
+        <section id="view-throw-distance" class="tool-section hidden space-y-12">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-lineLight dark:border-lineDark">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                Video · 03
+              </div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-normal tracking-[-0.02em] mt-1">
+                Throw Distance Calculator
+              </h2>
+              <p class="text-sm text-subLight dark:text-subDark mt-1.5 max-w-xl">
+                Calculate projector mounting distance windows, required optical lens ratios, or resulting screen sizes across wide and telephoto zoom limits.
+              </p>
+            </div>
+            <button type="button" onclick="copySummary('throw-distance')" class="self-start sm:self-auto shrink-0 font-mono text-[11px] px-3 py-1.5 rounded-md border border-lineLight dark:border-lineDark bg-surfaceLight/70 dark:bg-surfaceDark hover:border-accentLight dark:hover:border-accentDark transition-colors">
+              Copy spec ↗
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+            <div class="xl:col-span-6 space-y-5">
+              <div class="p-5 rounded-lg bg-surfaceLight/55 dark:bg-surfaceDark/80 border border-lineLight dark:border-lineDark space-y-4">
+                <div>
+                  <label class="block font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark mb-2">Solve For</label>
+                  <div class="grid grid-cols-3 gap-1 p-0.5 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark font-mono text-[11px]">
+                    <button type="button" onclick="setThrowMode('dist')" id="btn-td-dist" class="py-1.5 px-2 rounded-[5px] transition-colors">Throw Dist</button>
+                    <button type="button" onclick="setThrowMode('ratio')" id="btn-td-ratio" class="py-1.5 px-2 rounded-[5px] transition-colors">Lens Ratio</button>
+                    <button type="button" onclick="setThrowMode('size')" id="btn-td-size" class="py-1.5 px-2 rounded-[5px] transition-colors">Image Size</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="td-ar" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Aspect Ratio</label>
+                    <select id="td-ar" onchange="calcThrow()" class="w-full px-3 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark font-mono text-xs">
+                      <option value="16:9">16:9 (UHD/FHD)</option>
+                      <option value="16:10">16:10 (WUXGA)</option>
+                      <option value="21:9">21:9 (Ultrawide)</option>
+                      <option value="4:3">4:3 (Legacy)</option>
+                    </select>
+                  </div>
+                  <div id="td-diag-wrap">
+                    <label for="td-diag" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Diagonal (in)</label>
+                    <input id="td-diag" type="number" inputmode="decimal" value="120" oninput="syncThrowWidthFromDiag()" class="w-full px-3 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                  </div>
+                </div>
+
+                <div id="td-width-wrap">
+                  <div class="flex justify-between text-xs mb-1">
+                    <label for="td-width" class="font-medium text-subLight dark:text-subDark">Active Image Width (<span class="unit-dist-short">m</span>)</label>
+                    <span class="font-mono text-[10px] text-mutedLight dark:text-mutedDark">Synced with diagonal</span>
+                  </div>
+                  <input id="td-width" type="number" inputmode="decimal" step="0.01" value="2.66" oninput="syncThrowDiagFromWidth()" class="w-full px-3 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                </div>
+
+                <div id="td-fixed-dist-wrap" class="hidden">
+                  <label for="td-fixed-dist" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Fixed Lens-to-Screen Distance (<span class="unit-dist-short">m</span>)</label>
+                  <input id="td-fixed-dist" type="number" inputmode="decimal" step="0.05" value="4.00" oninput="calcThrow()" class="w-full px-3 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                </div>
+
+                <div id="td-ratios-wrap" class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="td-tr-min" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Min Ratio (Wide)</label>
+                    <div class="relative">
+                      <input id="td-tr-min" type="number" inputmode="decimal" step="0.01" value="1.20" oninput="calcThrow()" class="w-full pl-3 pr-8 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                      <span class="absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-xs text-mutedLight dark:text-mutedDark">:1</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="td-tr-max" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Max Ratio (Tele)</label>
+                    <div class="relative">
+                      <input id="td-tr-max" type="number" inputmode="decimal" step="0.01" value="1.80" oninput="calcThrow()" class="w-full pl-3 pr-8 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                      <span class="absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-xs text-mutedLight dark:text-mutedDark">:1</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-lg bg-surfaceLight/80 dark:bg-surfaceDark border border-accentLight/50 dark:border-accentDark/50 space-y-1">
+                <div id="td-res-label" class="font-mono text-[10px] uppercase tracking-[0.14em] text-accentLight dark:text-accentDark">Allowed Projector Throw Range</div>
+                <div id="td-res-main" class="font-mono text-xl sm:text-2xl font-medium tabular-nums">3.19 m – 4.78 m</div>
+                <div id="td-res-sub" class="font-mono text-xs text-subLight dark:text-subDark">Center-zoom sweet spot: 3.99 m</div>
+              </div>
+            </div>
+
+            <div class="xl:col-span-6 p-5 rounded-lg bg-surfaceLight/55 dark:bg-surfaceDark/80 border border-lineLight dark:border-lineDark flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between font-mono text-[11px] text-mutedLight dark:text-mutedDark">
+                <span>SECTION · OPTICAL CONE</span>
+                <span id="td-lens-class">Standard Zoom</span>
+              </div>
+              <div class="w-full h-56 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark p-2 flex items-center justify-center">
+                <svg id="td-svg" viewBox="0 0 420 200" class="w-full h-full"></svg>
+              </div>
+              <div id="td-dims-footer" class="font-mono text-[11px] text-subLight dark:text-subDark text-center pt-2 border-t border-lineLight/70 dark:border-lineDark/70"></div>
+            </div>
+          </div>
+
+          <!-- Guide & Mathematical Lesson -->
+          <div class="pt-8 border-t border-lineLight dark:border-lineDark grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div class="space-y-4">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                How to Use &amp; Field Notes
+              </h3>
+              <div class="divide-y divide-lineLight/70 dark:divide-lineDark/70 text-sm text-subLight dark:text-subDark leading-relaxed">
+                <p class="py-3 first:pt-0"><strong class="text-inkLight dark:text-inkDark font-medium">Measure from front lens glass.</strong> Throw distance is referenced from the front glass element of the lens to the screen plane—never the ceiling mount pipe or rear connectors. Reserve <span class="font-mono text-xs">45–65 cm</span> behind the lens for chassis depth and cable radius.</p>
+                <p class="py-3 last:pb-0"><strong class="text-inkLight dark:text-inkDark font-medium">Mount near center zoom.</strong> Positioning the mount midway between wide and telephoto limits gives installers <span class="font-mono text-xs">±15%</span> tolerance around ceiling services while preserving peak lens light transmission.</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                The Calculation Behind It
+              </h3>
+              <p class="text-sm text-subLight dark:text-subDark leading-relaxed">
+                Optical throw ratio <span class="font-serif italic text-base text-inkLight dark:text-inkDark">TR</span> relates throw distance <span class="font-serif italic text-base text-inkLight dark:text-inkDark">D</span> solely to active image width <span class="font-serif italic text-base text-inkLight dark:text-inkDark">W</span>. At a fixed mounting distance, the widest image occurs at minimum throw ratio:
+              </p>
+              <div class="p-4 rounded-md bg-surfaceLight/70 dark:bg-surfaceDark border border-lineLight dark:border-lineDark font-mono text-xs text-inkLight dark:text-inkDark space-y-1.5 leading-relaxed">
+                <div>TR    = Throw_Distance (D) / Image_Width (W)</div>
+                <div>D     = W × TR</div>
+                <div>W_max = D / TR_min <span class="text-mutedLight dark:text-mutedDark">// Wide zoom limit</span></div>
+                <div class="text-accentLight dark:text-accentDark">W_min = D / TR_max // Telephoto limit</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             AUDIO 01 · DISTRIBUTED AUDIO CALCULATOR
+             =============================================================== -->
+        <section id="view-distributed-audio" class="tool-section hidden space-y-12">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-lineLight dark:border-lineDark">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                Audio · 01
+              </div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-normal tracking-[-0.02em] mt-1">
+                Distributed Audio Calculator
+              </h2>
+              <p class="text-sm text-subLight dark:text-subDark mt-1.5 max-w-xl">
+                Plan ceiling loudspeaker grids from ear-height conical dispersion and calculate 70V/100V constant-voltage amplifier tap requirements.
+              </p>
+            </div>
+            <button type="button" onclick="copySummary('distributed-audio')" class="self-start sm:self-auto shrink-0 font-mono text-[11px] px-3 py-1.5 rounded-md border border-lineLight dark:border-lineDark bg-surfaceLight/70 dark:bg-surfaceDark hover:border-accentLight dark:hover:border-accentDark transition-colors">
+              Copy spec ↗
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+            <div class="xl:col-span-6 space-y-5">
+              <div class="p-5 rounded-lg bg-surfaceLight/55 dark:bg-surfaceDark/80 border border-lineLight dark:border-lineDark space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="da-len" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Room Length (<span class="unit-dist-short">m</span>)</label>
+                    <input id="da-len" type="number" inputmode="decimal" step="0.5" value="12.0" oninput="calcDistAudio()" class="w-full px-3 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                  </div>
+                  <div>
+                    <label for="da-wid" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Room Width (<span class="unit-dist-short">m</span>)</label>
+                    <input id="da-wid" type="number" inputmode="decimal" step="0.5" value="8.0" oninput="calcDistAudio()" class="w-full px-3 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="da-ceil" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Ceiling Height (<span class="unit-dist-short">m</span>)</label>
+                    <input id="da-ceil" type="number" inputmode="decimal" step="0.1" value="3.0" oninput="calcDistAudio()" class="w-full px-3 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between items-center mb-1">
+                      <label for="da-ear" class="text-xs font-medium text-subLight dark:text-subDark">Ear Height (<span class="unit-dist-short">m</span>)</label>
+                      <div class="space-x-1 font-mono text-[10px]">
+                        <button type="button" onclick="setEarPreset('seated')" class="px-1.5 py-0.5 rounded border border-lineLight dark:border-lineDark hover:border-accentLight dark:hover:border-accentDark">Seat</button>
+                        <button type="button" onclick="setEarPreset('standing')" class="px-1.5 py-0.5 rounded border border-lineLight dark:border-lineDark hover:border-accentLight dark:hover:border-accentDark">Stand</button>
+                      </div>
+                    </div>
+                    <input id="da-ear" type="number" inputmode="decimal" step="0.1" value="1.2" oninput="calcDistAudio()" class="w-full px-3 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="da-angle" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Dispersion Angle</label>
+                    <select id="da-angle" onchange="calcDistAudio()" class="w-full px-2.5 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark font-mono text-xs">
+                      <option value="90">90° Conical</option>
+                      <option value="100">100° Conical</option>
+                      <option value="110" selected>110° Standard (6.5")</option>
+                      <option value="120">120° Wide (4")</option>
+                      <option value="130">130° Ultra-Wide</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="da-overlap" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Overlap Pattern</label>
+                    <select id="da-overlap" onchange="calcDistAudio()" class="w-full px-2.5 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark font-mono text-xs">
+                      <option value="1.0">Edge-to-Edge (±3 dB)</option>
+                      <option value="0.707" selected>Min Overlap (±2 dB)</option>
+                      <option value="0.5">Center-Center (±1.4 dB)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-3 border-t border-lineLight/70 dark:border-lineDark/70">
+                  <div>
+                    <label for="da-tap" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Transformer Tap</label>
+                    <select id="da-tap" onchange="calcDistAudio()" class="w-full px-2.5 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark font-mono text-xs">
+                      <option value="1.9">1.9 W Tap</option>
+                      <option value="3.75">3.75 W Tap</option>
+                      <option value="7.5" selected>7.5 W Tap</option>
+                      <option value="15">15 W Tap</option>
+                      <option value="30">30 W Tap</option>
+                      <option value="60">60 W Tap</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="da-line" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Line Voltage</label>
+                    <select id="da-line" onchange="calcDistAudio()" class="w-full px-2.5 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark font-mono text-xs">
+                      <option value="100" selected>100V Line (SG/EU)</option>
+                      <option value="70">70.7V Line (US)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-4 rounded-lg bg-surfaceLight/80 dark:bg-surfaceDark border border-accentLight/50 dark:border-accentDark/50">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-accentLight dark:text-accentDark">Speaker Count</div>
+                  <div id="da-out-qty" class="font-mono text-2xl font-medium mt-1 tabular-nums">6 pcs</div>
+                  <div id="da-out-grid" class="font-mono text-[11px] text-subLight dark:text-subDark mt-0.5">3 × 2 grid</div>
+                </div>
+                <div class="p-4 rounded-lg bg-surfaceLight/55 dark:bg-surfaceDark/80 border border-lineLight dark:border-lineDark">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-mutedLight dark:text-mutedDark">Min Amp (+25% Headroom)</div>
+                  <div id="da-out-amp" class="font-mono text-2xl font-medium mt-1 tabular-nums">57 W</div>
+                  <div id="da-out-tapload" class="font-mono text-[11px] text-subLight dark:text-subDark mt-0.5">45.0W tap · 0.45A</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reflected Ceiling Plan Diagram -->
+            <div class="xl:col-span-6 p-5 rounded-lg bg-surfaceLight/55 dark:bg-surfaceDark/80 border border-lineLight dark:border-lineDark flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between font-mono text-[11px] text-mutedLight dark:text-mutedDark">
+                <span>RCP · EAR-LEVEL COVERAGE</span>
+                <span id="da-cone-label">Cone Ø: 5.14 m</span>
+              </div>
+              <div class="w-full h-60 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark p-2 flex items-center justify-center">
+                <svg id="da-svg" viewBox="0 0 400 240" class="w-full h-full"></svg>
+              </div>
+              <div id="da-warning" class="font-mono text-[11px] text-subLight dark:text-subDark text-center pt-2 border-t border-lineLight/70 dark:border-lineDark/70"></div>
+            </div>
+          </div>
+
+          <!-- Guide & Mathematical Lesson -->
+          <div class="pt-8 border-t border-lineLight dark:border-lineDark grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div class="space-y-4">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                How to Use &amp; Field Notes
+              </h3>
+              <div class="divide-y divide-lineLight/70 dark:divide-lineDark/70 text-sm text-subLight dark:text-subDark leading-relaxed">
+                <p class="py-3 first:pt-0"><strong class="text-inkLight dark:text-inkDark font-medium">Calculate at ear plane, never floor.</strong> Seated listeners (<span class="font-mono text-xs">1.2 m</span>) and standing occupants (<span class="font-mono text-xs">1.5 m</span>) intercept the cone well above the floor. Lower ceilings shrink coverage diameter and require tighter speaker spacing tapped at lower wattage.</p>
+                <p class="py-3"><strong class="text-inkLight dark:text-inkDark font-medium">Half-spacing perimeter offset.</strong> Place the first row of speakers <span class="font-mono text-xs">0.5 × spacing</span> off perimeter walls to avoid splashing direct energy onto glazing and partitions.</p>
+                <p class="py-3 last:pb-0"><strong class="text-inkLight dark:text-inkDark font-medium">25% transformer reserve.</strong> Multiply total summed tap wattage by <span class="font-mono text-xs">1.25×</span> so step-down transformer insertion losses and long cable runs never drive the 100V/70V amplifier into limiting.</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                The Calculation Behind It
+              </h3>
+              <p class="text-sm text-subLight dark:text-subDark leading-relaxed">
+                Bisecting dispersion angle <span class="font-serif italic text-base text-inkLight dark:text-inkDark">θ</span> gives a right triangle with vertical throw <span class="font-serif italic text-base text-inkLight dark:text-inkDark">h = H<sub>ceil</sub> − H<sub>ear</sub></span>, yielding ear-plane coverage diameter <span class="font-serif italic text-base text-inkLight dark:text-inkDark">Ø</span>:
+              </p>
+              <div class="p-4 rounded-md bg-surfaceLight/70 dark:bg-surfaceDark border border-lineLight dark:border-lineDark font-mono text-xs text-inkLight dark:text-inkDark space-y-1.5 leading-relaxed">
+                <div>Ø_ear   = 2 × (H_ceil − H_ear) × tan(θ / 2)</div>
+                <div>Spacing = Ø_ear × Overlap_Factor</div>
+                <div>Amp_Min = (N_spk × Tap_W) × 1.25</div>
+                <div class="text-accentLight dark:text-accentDark">Current = Total_Tap_W / Line_Voltage</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             AUDIO 02 · POWER AMPLIFIER REQUIREMENT
+             =============================================================== -->
+        <section id="view-amp-power" class="tool-section hidden space-y-12">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-lineLight dark:border-lineDark">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                Audio · 02
+              </div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-normal tracking-[-0.02em] mt-1">
+                Power Amplifier Requirement
+              </h2>
+              <p class="text-sm text-subLight dark:text-subDark mt-1.5 max-w-xl">
+                Calculate continuous and transient peak amplifier wattage needed for a target listener SPL without clipping, alongside speaker thermal headroom and parallel impedance checks.
+              </p>
+            </div>
+            <button type="button" onclick="copySummary('amp-power')" class="self-start sm:self-auto shrink-0 font-mono text-[11px] px-3 py-1.5 rounded-md border border-lineLight dark:border-lineDark bg-surfaceLight/70 dark:bg-surfaceDark hover:border-accentLight dark:hover:border-accentDark transition-colors">
+              Copy spec ↗
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+            <div class="xl:col-span-6 p-5 rounded-lg bg-surfaceLight/55 dark:bg-surfaceDark/80 border border-lineLight dark:border-lineDark space-y-4">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="ap-sens" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Sensitivity (1W/1m)</label>
+                  <div class="relative">
+                    <input id="ap-sens" type="number" inputmode="decimal" step="0.5" value="90" oninput="calcAmpPower()" class="w-full pl-3 pr-9 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                    <span class="absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-xs text-mutedLight dark:text-mutedDark">dB</span>
+                  </div>
+                </div>
+                <div>
+                  <label for="ap-rms" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Speaker RMS Rating</label>
+                  <div class="relative">
+                    <input id="ap-rms" type="number" inputmode="decimal" step="10" value="150" oninput="calcAmpPower()" class="w-full pl-3 pr-9 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                    <span class="absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-xs text-mutedLight dark:text-mutedDark">W</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="ap-dist" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Listener Distance (<span class="unit-dist-short">m</span>)</label>
+                  <input id="ap-dist" type="number" inputmode="decimal" step="0.5" value="8.0" oninput="calcAmpPower()" class="w-full px-3 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                </div>
+                <div>
+                  <label for="ap-target" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Target Avg SPL</label>
+                  <div class="relative">
+                    <input id="ap-target" type="number" inputmode="decimal" step="1" value="82" oninput="calcAmpPower()" class="w-full pl-3 pr-9 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                    <span class="absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-xs text-mutedLight dark:text-mutedDark">dB</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label for="ap-headroom" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Crest Factor (Dynamic Headroom)</label>
+                <select id="ap-headroom" onchange="calcAmpPower()" class="w-full px-3 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark font-mono text-xs">
+                  <option value="3">+3 dB · Paging / Compressed Speech</option>
+                  <option value="6">+6 dB · Conferencing &amp; Lecture Voice</option>
+                  <option value="10" selected>+10 dB · Program Music &amp; AV Playback</option>
+                  <option value="12">+12 dB · Live Uncompressed Audio</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-3 border-t border-lineLight/70 dark:border-lineDark/70">
+                <div>
+                  <label for="ap-ohm" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Speaker Impedance</label>
+                  <select id="ap-ohm" onchange="calcAmpPower()" class="w-full px-3 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark font-mono text-xs">
+                    <option value="8" selected>8 Ω Nominal</option>
+                    <option value="4">4 Ω Nominal</option>
+                    <option value="16">16 Ω Nominal</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="ap-parallel" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Parallel Spk / Ch</label>
+                  <select id="ap-parallel" onchange="calcAmpPower()" class="w-full px-3 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark font-mono text-xs">
+                    <option value="1" selected>1 Speaker / Ch</option>
+                    <option value="2">2 in Parallel</option>
+                    <option value="3">3 in Parallel</option>
+                    <option value="4">4 in Parallel</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Telemetry & Segmented Utilization Meter -->
+            <div class="xl:col-span-6 p-5 rounded-lg bg-surfaceLight/55 dark:bg-surfaceDark/80 border border-lineLight dark:border-lineDark flex flex-col justify-between gap-5">
+              <div class="flex items-center justify-between font-mono text-[11px]">
+                <span class="text-mutedLight dark:text-mutedDark">CHANNEL GAIN &amp; LOAD</span>
+                <span id="ap-ohm-badge" class="px-2 py-0.5 rounded border border-lineLight dark:border-lineDark text-inkLight dark:text-inkDark">8.0 Ω Load</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-4 rounded-lg bg-sheetLight dark:bg-sheetDark border border-accentLight/50 dark:border-accentDark/50">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-accentLight dark:text-accentDark">Req. Peak Power</div>
+                  <div id="ap-out-peak" class="font-mono text-2xl font-medium mt-1 tabular-nums">-- W</div>
+                  <div id="ap-out-peak-sub" class="font-mono text-[11px] text-subLight dark:text-subDark mt-0.5">Unclipped transients</div>
+                </div>
+                <div class="p-4 rounded-lg bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-mutedLight dark:text-mutedDark">Continuous Avg</div>
+                  <div id="ap-out-cont" class="font-mono text-2xl font-medium mt-1 tabular-nums">-- W</div>
+                  <div id="ap-out-cont-sub" class="font-mono text-[11px] text-subLight dark:text-subDark mt-0.5">Steady thermal load</div>
+                </div>
+              </div>
+
+              <!-- 20-Segment Architectural Utilization Bar -->
+              <div class="p-4 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark space-y-2.5">
+                <div class="flex justify-between font-mono text-[11px]">
+                  <span class="text-mutedLight dark:text-mutedDark">Speaker RMS Thermal Utilization</span>
+                  <span id="ap-cap-pct" class="text-inkLight dark:text-inkDark tabular-nums">6.8% of RMS</span>
+                </div>
+                <div id="ap-vu-segments" class="flex items-stretch gap-1 h-3"></div>
+              </div>
+
+              <div id="ap-rec-box" class="text-xs text-subLight dark:text-subDark leading-relaxed"></div>
+
+              <dl class="divide-y divide-lineLight/80 dark:divide-lineDark/80 text-xs pt-2 border-t border-lineLight/70 dark:border-lineDark/70">
+                <div class="py-1.5 flex justify-between">
+                  <dt class="text-mutedLight dark:text-mutedDark">Program Amp Match (1.5×–2.0×)</dt>
+                  <dd id="ap-prog-match" class="font-mono tabular-nums">225W – 300W @ 8Ω</dd>
+                </div>
+                <div class="py-1.5 last:pb-0 flex justify-between">
+                  <dt class="text-mutedLight dark:text-mutedDark">Max Speaker Continuous SPL</dt>
+                  <dd id="ap-max-spl" class="font-mono tabular-nums">93.7 dB SPL</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <!-- Guide & Mathematical Lesson -->
+          <div class="pt-8 border-t border-lineLight dark:border-lineDark grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div class="space-y-4">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                How to Use &amp; Field Notes
+              </h3>
+              <div class="divide-y divide-lineLight/70 dark:divide-lineDark/70 text-sm text-subLight dark:text-subDark leading-relaxed">
+                <p class="py-3 first:pt-0"><strong class="text-inkLight dark:text-inkDark font-medium">+10 dB crest headroom requires 10× wattage.</strong> Every <span class="font-mono text-xs">+3 dB</span> doubles amplifier power. Reproducing dynamic music transients <span class="font-mono text-xs">10 dB</span> above average level without high-frequency clipping demands ten times the continuous average wattage.</p>
+                <p class="py-3"><strong class="text-inkLight dark:text-inkDark font-medium">1.5×–2.0× program sizing.</strong> For low-impedance loudspeakers, pairing a cabinet with an amplifier rated at <span class="font-mono text-xs">1.5× to 2.0×</span> its continuous RMS rating prevents square-wave clipping while DSP limiters protect thermal limits.</p>
+                <p class="py-3 last:pb-0"><strong class="text-inkLight dark:text-inkDark font-medium">Parallel impedance check.</strong> Two <span class="font-mono text-xs">4 Ω</span> speakers wired in parallel drop channel load to <span class="font-mono text-xs">2.0 Ω</span>—below the safe 4 Ω floor of most commercial install amplifiers.</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                The Calculation Behind It
+              </h3>
+              <p class="text-sm text-subLight dark:text-subDark leading-relaxed">
+                Combining target listener SPL, crest factor headroom, and inverse-square distance loss gives the required 1-metre peak level <span class="font-serif italic text-base text-inkLight dark:text-inkDark">L<sub>1m</sub></span>, from which electrical wattage is solved logarithmically:
+              </p>
+              <div class="p-4 rounded-md bg-surfaceLight/70 dark:bg-surfaceDark border border-lineLight dark:border-lineDark font-mono text-xs text-inkLight dark:text-inkDark space-y-1.5 leading-relaxed">
+                <div>L_1m_peak  = L_target + Headroom + 20·log10(d_m)</div>
+                <div>Watts_spk  = 10 ^ ((L_1m_peak − Sens_1W1m) / 10)</div>
+                <div>Watts_chan = Watts_spk × N_parallel</div>
+                <div class="text-accentLight dark:text-accentDark">Z_total    = Z_nominal / N_parallel</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             AUDIO 03 · SPL VS DISTANCE CALCULATOR
+             =============================================================== -->
+        <section id="view-spl-distance" class="tool-section hidden space-y-12">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-lineLight dark:border-lineDark">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                Audio · 03
+              </div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-normal tracking-[-0.02em] mt-1">
+                SPL vs Distance Calculator
+              </h2>
+              <p class="text-sm text-subLight dark:text-subDark mt-1.5 max-w-xl">
+                Model direct-field point-source sound pressure decay over throw distance and verify speech intelligibility SNR above ambient room noise.
+              </p>
+            </div>
+            <button type="button" onclick="copySummary('spl-distance')" class="self-start sm:self-auto shrink-0 font-mono text-[11px] px-3 py-1.5 rounded-md border border-lineLight dark:border-lineDark bg-surfaceLight/70 dark:bg-surfaceDark hover:border-accentLight dark:hover:border-accentDark transition-colors">
+              Copy spec ↗
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+            <div class="xl:col-span-6 space-y-5">
+              <div class="p-5 rounded-lg bg-surfaceLight/55 dark:bg-surfaceDark/80 border border-lineLight dark:border-lineDark space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="spl-ref-level" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Sensitivity / SPL @ d₁</label>
+                    <div class="relative">
+                      <input id="spl-ref-level" type="number" inputmode="decimal" step="0.5" value="92" oninput="calcSPL()" class="w-full pl-3 pr-9 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                      <span class="absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-xs text-mutedLight dark:text-mutedDark">dB</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="spl-watts" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Drive Power (1W = +0dB)</label>
+                    <div class="relative">
+                      <input id="spl-watts" type="number" inputmode="decimal" step="1" value="15" oninput="calcSPL()" class="w-full pl-3 pr-9 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                      <span class="absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-xs text-mutedLight dark:text-mutedDark">W</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="spl-d1" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Ref Distance d₁ (<span class="unit-dist-short">m</span>)</label>
+                    <input id="spl-d1" type="number" inputmode="decimal" step="0.1" value="1.0" oninput="calcSPL()" class="w-full px-3 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                  </div>
+                  <div>
+                    <label for="spl-d2" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Listener Dist d₂ (<span class="unit-dist-short">m</span>)</label>
+                    <input id="spl-d2" type="number" inputmode="decimal" step="0.5" value="10.0" oninput="calcSPL()" class="w-full px-3 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark focus:outline-none focus:border-accentLight dark:focus:border-accentDark font-mono text-sm" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="spl-noise" class="block text-xs font-medium text-subLight dark:text-subDark mb-1">Ambient Noise Floor (dBA)</label>
+                  <select id="spl-noise" onchange="calcSPL()" class="w-full px-3 py-2 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark font-mono text-xs">
+                    <option value="30">30 dBA · Quiet Studio / Auditorium</option>
+                    <option value="35">35 dBA · Executive Boardroom (NC-30)</option>
+                    <option value="42" selected>42 dBA · Standard Meeting / Classroom</option>
+                    <option value="52">52 dBA · Open Office / Retail Concourse</option>
+                    <option value="65">65 dBA · Busy F&amp;B / Transit Concourse</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5">
+                <div class="p-3.5 rounded-lg bg-surfaceLight/80 dark:bg-surfaceDark border border-accentLight/50 dark:border-accentDark/50">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-accentLight dark:text-accentDark">Listener SPL</div>
+                  <div id="spl-out-final" class="font-mono text-lg font-medium mt-1 tabular-nums">83.8 dB</div>
+                  <div id="spl-out-1m" class="font-mono text-[10px] text-subLight dark:text-subDark mt-0.5">103.8 dB @ d₁</div>
+                </div>
+                <div class="p-3.5 rounded-lg bg-surfaceLight/55 dark:bg-surfaceDark/80 border border-lineLight dark:border-lineDark">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-mutedLight dark:text-mutedDark">Path Loss</div>
+                  <div id="spl-out-loss" class="font-mono text-lg font-medium mt-1 tabular-nums">-20.0 dB</div>
+                  <div class="font-mono text-[10px] text-subLight dark:text-subDark mt-0.5">Inverse Sq.</div>
+                </div>
+                <div class="p-3.5 rounded-lg bg-surfaceLight/55 dark:bg-surfaceDark/80 border border-lineLight dark:border-lineDark">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-mutedLight dark:text-mutedDark">Speech SNR</div>
+                  <div id="spl-out-snr" class="font-mono text-lg font-medium mt-1 tabular-nums">+41.8 dB</div>
+                  <div id="spl-out-grade" class="font-mono text-[10px] text-accentLight dark:text-accentDark mt-0.5">Excellent</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Attenuation Curve Plot -->
+            <div class="xl:col-span-6 p-5 rounded-lg bg-surfaceLight/55 dark:bg-surfaceDark/80 border border-lineLight dark:border-lineDark flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between font-mono text-[11px] text-mutedLight dark:text-mutedDark">
+                <span>CURVE · INVERSE SQUARE DECAY</span>
+                <span>-6.02 dB / 2× dist</span>
+              </div>
+              <div class="w-full h-56 rounded-md bg-sheetLight dark:bg-sheetDark border border-lineLight dark:border-lineDark p-2 flex items-center justify-center">
+                <svg id="spl-svg" viewBox="0 0 430 210" class="w-full h-full"></svg>
+              </div>
+              <div class="font-mono text-[11px] text-subLight dark:text-subDark text-center pt-2 border-t border-lineLight/70 dark:border-lineDark/70">
+                Target ≥ +15 dB to +25 dB SNR above ambient room noise for clear speech intelligibility
+              </div>
+            </div>
+          </div>
+
+          <!-- Guide & Mathematical Lesson -->
+          <div class="pt-8 border-t border-lineLight dark:border-lineDark grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div class="space-y-4">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                How to Use &amp; Field Notes
+              </h3>
+              <div class="divide-y divide-lineLight/70 dark:divide-lineDark/70 text-sm text-subLight dark:text-subDark leading-relaxed">
+                <p class="py-3 first:pt-0"><strong class="text-inkLight dark:text-inkDark font-medium">-6 dB per doubling of distance.</strong> In direct-field conditions, doubling throw distance (<span class="font-mono text-xs">1m → 2m → 4m → 8m</span>) drops SPL by <span class="font-mono text-xs">6.02 dB</span>; a tenfold jump (<span class="font-mono text-xs">1m → 10m</span>) sheds exactly <span class="font-mono text-xs">20.0 dB</span>.</p>
+                <p class="py-3 last:pb-0"><strong class="text-inkLight dark:text-inkDark font-medium">Combine sensitivity with tap watts.</strong> Enter datasheet <span class="font-mono text-xs">1W/1m</span> sensitivity and set Drive Power to your selected transformer tap (e.g. <span class="font-mono text-xs">15 W</span> adds <span class="font-mono text-xs">+11.76 dB</span>) to predict listener level directly.</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedLight dark:text-mutedDark">
+                The Calculation Behind It
+              </h3>
+              <p class="text-sm text-subLight dark:text-subDark leading-relaxed">
+                Spherical acoustic energy expands over surface area <span class="font-serif italic text-base text-inkLight dark:text-inkDark">4πr²</span>. Because sound pressure is proportional to the square root of acoustic intensity, distance ratios scale by a factor of <span class="font-mono text-xs">20</span> while wattage ratios scale by <span class="font-mono text-xs">10</span>:
+              </p>
+              <div class="p-4 rounded-md bg-surfaceLight/70 dark:bg-surfaceDark border border-lineLight dark:border-lineDark font-mono text-xs text-inkLight dark:text-inkDark space-y-1.5 leading-relaxed">
+                <div>SPL_d1   = Sensitivity_1W + 10 · log10(Watts)</div>
+                <div>ΔSPL     = −20 · log10(d₂ / d₁)</div>
+                <div>SPL_d2   = SPL_d1 − 20 · log10(d₂ / d₁)</div>
+                <div class="text-accentLight dark:text-accentDark">SNR_dB   = SPL_d2 − Ambient_Noise_dBA</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- ===================================================================
+         MINIMAL COLOPHON BAR (Matches sofyansofwan.com, single quiet credit)
+         =================================================================== -->
+    <footer class="border-t border-lineLight dark:border-lineDark px-5 sm:px-8 lg:px-10 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[11px] text-mutedLight dark:text-mutedDark">
+      <span>AV Toolbox · Theoretical calculations for planning; verify against manufacturer data and site conditions.</span>
+      <span class="shrink-0">
+        Designed by
+        <a href="https://sofyansofwan.com/" target="_blank" rel="noopener noreferrer" class="text-subLight dark:text-subDark hover:text-accentLight dark:hover:text-accentDark underline decoration-lineLight dark:decoration-lineDark underline-offset-4 transition-colors">Sofyan Sofwan</a>
+      </span>
+    </footer>
+
+  </div>
+
+  <!-- =====================================================================
+       CLIENT-SIDE ENGINE (Noir/Classic Theme, Units, Calculators & Diagrams)
+       ===================================================================== -->
+  <script>
+    const state = {
+      unit: 'metric',
+      activeTool: 'overview',
+      ssLastEdited: 'diag-in',
+      ssResW: 3840,
+      ssResH: 2160,
+      mode468: 'from-room',
+      modeThrow: 'dist'
+    };
+
+    const FT_PER_M = 3.2808399;
+    const CM_PER_IN = 2.54;
+
+    /* Helper: Active Theme Palette for Architectural SVG Diagrams */
+    function svgPalette() {
+      const isDark = document.documentElement.classList.contains('dark');
+      return isDark
+        ? {
+            ink: '#F3F0EA',
+            sub: '#9E9B94',
+            muted: '#66635D',
+            line: '#23232B',
+            accent: '#E2553B',
+            accentFill: 'rgba(226, 85, 59, 0.14)',
+            softFill: 'rgba(243, 240, 234, 0.04)'
+          }
+        : {
+            ink: '#141518',
+            sub: '#4A4D53',
+            muted: '#787B82',
+            line: '#DFDCD3',
+            accent: '#9E2B23',
+            accentFill: 'rgba(158, 43, 35, 0.10)',
+            softFill: 'rgba(20, 21, 24, 0.035)'
+          };
+    }
+
+    /* Toast Notification */
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    function copyTextToClipboard(text, msg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg || 'Copied specification ✓');
+      } catch (e) {
+        showToast('Copy unavailable');
+      } finally {
+        document.body.removeChild(temp);
+      }
+    }
+
+    /* Noir / Classic Theme Switcher (Identical to sofyansofwan.com) */
+    const htmlEl = document.documentElement;
+    const btnNoir = document.getElementById('btnNoir');
+    const btnClassic = document.getElementById('btnClassic');
+    const dotNoir = document.getElementById('dotNoir');
+    const dotClassic = document.getElementById('dotClassic');
+
+    function setTheme(mode) {
+      const useDark = mode === 'noir';
+      htmlEl.classList.toggle('dark', useDark);
+      try {
+        localStorage.setItem('ss-theme', mode);
+      } catch (e) {}
+      syncThemeButtons();
+      refreshAllCalculations();
+    }
+
+    function syncThemeButtons() {
+      const isDark = htmlEl.classList.contains('dark');
+      if (isDark) {
+        btnNoir.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[5px] bg-sheetDark text-inkDark font-medium shadow-sm transition-colors';
+        btnClassic.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[5px] text-mutedDark hover:text-inkDark transition-colors';
+        dotNoir.className = 'w-1.5 h-1.5 rounded-full bg-accentDark';
+        dotClassic.className = 'w-1.5 h-1.5 rounded-full bg-transparent';
+      } else {
+        btnClassic.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[5px] bg-sheetLight text-inkLight font-medium shadow-sm transition-colors';
+        btnNoir.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[5px] text-mutedLight hover:text-inkLight transition-colors';
+        dotClassic.className = 'w-1.5 h-1.5 rounded-full bg-accentLight';
+        dotNoir.className = 'w-1.5 h-1.5 rounded-full bg-transparent';
+      }
+    }
+
+    try {
+      const savedTheme = localStorage.getItem('ss-theme');
+      if (savedTheme === 'classic') htmlEl.classList.remove('dark');
+    } catch (e) {}
+
+    btnNoir.addEventListener('click', () => setTheme('noir'));
+    btnClassic.addEventListener('click', () => setTheme('classic'));
+
+    /* Navigation Rail & Mobile Pill Switcher */
+    function switchTool(toolId) {
+      state.activeTool = toolId;
+      document.querySelectorAll('.tool-section').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('view-' + toolId);
+      if (target) target.classList.remove('hidden');
+
+      /* Desktop Left Rail Hairline Indicator */
+      document.querySelectorAll('.rail-item').forEach(btn => {
+        const bar = btn.querySelector('.rail-bar');
+        const active = btn.getAttribute('data-nav') === toolId;
+        if (active) {
+          btn.className = 'rail-item group flex items-center gap-3 text-xs py-1 w-full text-left text-inkLight dark:text-inkDark font-medium transition-colors';
+          if (bar) bar.className = 'rail-bar h-px w-6 bg-accentLight dark:bg-accentDark transition-all duration-300';
+        } else {
+          btn.className = 'rail-item group flex items-center gap-3 text-xs py-1 w-full text-left text-mutedLight dark:text-mutedDark hover:text-inkLight dark:hover:text-inkDark transition-colors';
+          if (bar) bar.className = 'rail-bar h-px w-3 bg-lineLight dark:bg-lineDark group-hover:w-5 transition-all duration-300';
+        }
+      });
+
+      /* Mobile Horizontal Pill Tabs */
+      document.querySelectorAll('.mob-tab').forEach(btn => {
+        const active = btn.getAttribute('data-mob') === toolId;
+        btn.className = active
+          ? 'mob-tab shrink-0 px-2.5 py-1 rounded-md border border-accentLight dark:border-accentDark bg-surfaceLight dark:bg-surfaceDark text-inkLight dark:text-inkDark font-medium transition-colors'
+          : 'mob-tab shrink-0 px-2.5 py-1 rounded-md border border-lineLight dark:border-lineDark text-mutedLight dark:text-mutedDark hover:text-inkLight dark:hover:text-inkDark transition-colors';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* Dynamic Global Unit System */
+    function setGlobalUnit(newUnit) {
+      if (newUnit !== state.unit) {
+        const factor = newUnit === 'imperial' ? FT_PER_M : (1 / FT_PER_M);
+        ['r468-dist', 'td-width', 'td-fixed-dist', 'da-len', 'da-wid', 'da-ceil', 'da-ear', 'ap-dist', 'spl-d1', 'spl-d2'].forEach(id => {
+          const el = document.getElementById(id);
+          const val = parseFloat(el.value);
+          if (!isNaN(val) && val > 0) {
+            el.value = (val * factor).toFixed(2).replace(/\.00$/, '.0');
+          }
+        });
+        state.unit = newUnit;
+      }
+      updateUnitUI();
+      refreshAllCalculations();
+    }
+
+    function updateUnitUI() {
+      const isM = state.unit === 'metric';
+      document.getElementById('btn-unit-metric').className = isM
+        ? 'px-2 py-0.5 rounded-[5px] bg-sheetLight dark:bg-sheetDark text-inkLight dark:text-inkDark font-medium shadow-sm transition-colors'
+        : 'px-2 py-0.5 rounded-[5px] text-mutedLight dark:text-mutedDark hover:text-inkLight dark:hover:text-inkDark transition-colors';
+      document.getElementById('btn-unit-imperial').className = !isM
+        ? 'px-2 py-0.5 rounded-[5px] bg-sheetLight dark:bg-sheetDark text-inkLight dark:text-inkDark font-medium shadow-sm transition-colors'
+        : 'px-2 py-0.5 rounded-[5px] text-mutedLight dark:text-mutedDark hover:text-inkLight dark:hover:text-inkDark transition-colors';
+
+      const railLabel = document.getElementById('rail-unit-label');
+      if (railLabel) railLabel.textContent = isM ? 'Metric · m' : 'Imperial · ft';
+
+      document.querySelectorAll('.unit-dist-short').forEach(el => { el.textContent = isM ? 'm' : 'ft'; });
+      document.querySelectorAll('.unit-dist-label').forEach(el => { el.textContent = isM ? 'metres (m)' : 'feet (ft)'; });
+    }
+
+    function toMeters(val) { return state.unit === 'metric' ? val : (val / FT_PER_M); }
+    function fromMeters(m) { return state.unit === 'metric' ? m : (m * FT_PER_M); }
+    function unitSym() { return state.unit === 'metric' ? 'm' : 'ft'; }
+
+    /* =====================================================================
+       V-01: SCREEN SIZE CALCULATOR
+       ===================================================================== */
+    function setScreenPreset(arW, arH, resW, resH, label) {
+      document.getElementById('ss-ar-w').value = arW;
+      document.getElementById('ss-ar-h').value = arH;
+      state.ssResW = resW;
+      state.ssResH = resH;
+      document.getElementById('ss-res-badge').textContent = label;
+      calcScreenFrom(state.ssLastEdited);
+    }
+
+    function onScreenAspectInput() {
+      state.ssResW = 0;
+      state.ssResH = 0;
+      const rw = parseFloat(document.getElementById('ss-ar-w').value) || 16;
+      const rh = parseFloat(document.getElementById('ss-ar-h').value) || 9;
+      document.getElementById('ss-res-badge').textContent = `Custom (${rw}:${rh})`;
+      calcScreenFrom(state.ssLastEdited);
+    }
+
+    function setQuickDiagonal(inches) {
+      document.getElementById('ss-diag-in').value = inches;
+      calcScreenFrom('diag-in');
+    }
+
+    function calcScreenFrom(source) {
+      state.ssLastEdited = source;
+      const rw = Math.max(0.1, parseFloat(document.getElementById('ss-ar-w').value) || 16);
+      const rh = Math.max(0.1, parseFloat(document.getElementById('ss-ar-h').value) || 9);
+      const rd = Math.sqrt(rw * rw + rh * rh);
+
+      const rawVal = parseFloat(document.getElementById('ss-' + source).value);
+      if (isNaN(rawVal) || rawVal <= 0) return;
+
+      let diagIn = 0;
+      if (source === 'diag-in') diagIn = rawVal;
+      else if (source === 'diag-cm') diagIn = rawVal / CM_PER_IN;
+      else if (source === 'width-in') diagIn = rawVal * (rd / rw);
+      else if (source === 'width-cm') diagIn = (rawVal / CM_PER_IN) * (rd / rw);
+      else if (source === 'height-in') diagIn = rawVal * (rd / rh);
+      else if (source === 'height-cm') diagIn = (rawVal / CM_PER_IN) * (rd / rh);
+
+      const diagCm = diagIn * CM_PER_IN;
+      const widIn = diagIn * (rw / rd);
+      const widCm = widIn * CM_PER_IN;
+      const heiIn = diagIn * (rh / rd);
+      const heiCm = heiIn * CM_PER_IN;
+
+      const fmt = n => Number(n.toFixed(2));
+      if (source !== 'diag-cm') document.getElementById('ss-diag-cm').value = fmt(diagCm);
+      if (source !== 'diag-in') document.getElementById('ss-diag-in').value = fmt(diagIn);
+      if (source !== 'width-cm') document.getElementById('ss-width-cm').value = fmt(widCm);
+      if (source !== 'width-in') document.getElementById('ss-width-in').value = fmt(widIn);
+      if (source !== 'height-cm') document.getElementById('ss-height-cm').value = fmt(heiCm);
+      if (source !== 'height-in') document.getElementById('ss-height-in').value = fmt(heiIn);
+
+      document.getElementById('ss-ratio-readout').textContent = `${(rw / rh).toFixed(2)} : 1`;
+      document.getElementById('ss-mm-out').textContent = `${Math.round(widCm * 10)} × ${Math.round(heiCm * 10)} mm`;
+      const widM = widCm / 100;
+      const heiM = heiCm / 100;
+      document.getElementById('ss-mft-out').textContent = `${widM.toFixed(2)}×${heiM.toFixed(2)}m (${(widIn / 12).toFixed(1)}×${(heiIn / 12).toFixed(1)}ft)`;
+      document.getElementById('ss-area-out').textContent = `${(widM * heiM).toFixed(2)} m² · ${((widIn / 12) * (heiIn / 12)).toFixed(2)} ft²`;
+
+      if (state.ssResW > 0 && state.ssResH > 0) {
+        const diagPx = Math.sqrt(state.ssResW ** 2 + state.ssResH ** 2);
+        const ppi = diagPx / diagIn;
+        const pitchMm = (widCm * 10) / state.ssResW;
+        document.getElementById('ss-ppi-out').textContent = `${ppi.toFixed(1)} PPI (${pitchMm.toFixed(2)} mm)`;
+      } else {
+        document.getElementById('ss-ppi-out').textContent = 'Custom ratio';
+      }
+
+      document.getElementById('dash-v1').textContent = `${diagIn.toFixed(0)}" · ${widCm.toFixed(1)} × ${heiCm.toFixed(1)} cm`;
+      renderScreenSizeSVG(widM, heiM, diagIn);
+    }
+
+    function renderScreenSizeSVG(widM, heiM, diagIn) {
+      const p = svgPalette();
+      const svg = document.getElementById('ss-svg');
+      const personH = 1.70;
+      const maxH = Math.max(personH * 1.15, heiM + 0.9);
+      const maxW = Math.max(2.6, widM + 1.0);
+      const scale = Math.min(275 / maxW, 160 / maxH);
+
+      const floorY = 186;
+      const scrW = Math.max(26, widM * scale);
+      const scrH = Math.max(16, heiM * scale);
+      const mountBottomM = Math.min(0.95, Math.max(0.2, (maxH - heiM) * 0.35));
+      const scrY = Math.max(20, floorY - (mountBottomM + heiM) * scale);
+      const scrX = 56;
+
+      const pHeightPx = personH * scale;
+      const pX = Math.min(326, scrX + scrW + 38);
+      const pTopY = floorY - pHeightPx;
+      const headR = Math.max(4, pHeightPx * 0.075);
+
+      svg.innerHTML = `
+        <line x1="16" y1="${floorY}" x2="344" y2="${floorY}" stroke="${p.line}" stroke-width="1" />
+        <rect x="${scrX}" y="${scrY}" width="${scrW}" height="${scrH}" rx="1.5" fill="${p.accentFill}" stroke="${p.accent}" stroke-width="1.5" />
+        <line x1="${scrX}" y1="${scrY + scrH}" x2="${scrX + scrW}" y2="${scrY}" stroke="${p.accent}" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 3" />
+        <text x="${scrX + scrW / 2}" y="${scrY + scrH / 2 + 4}" text-anchor="middle" fill="${p.ink}" font-family="JetBrains Mono" font-size="10.5" font-weight="500">${diagIn.toFixed(1)}"</text>
+        <text x="${scrX + scrW / 2}" y="${Math.max(13, scrY - 7)}" text-anchor="middle" fill="${p.sub}" font-family="JetBrains Mono" font-size="9.5">${(widM * 100).toFixed(1)} cm</text>
+        <text x="${scrX - 7}" y="${scrY + scrH / 2 + 3}" text-anchor="end" fill="${p.sub}" font-family="JetBrains Mono" font-size="9.5">${(heiM * 100).toFixed(1)} cm</text>
+        <circle cx="${pX}" cy="${pTopY + headR}" r="${headR}" fill="none" stroke="${p.muted}" stroke-width="1.3" />
+        <rect x="${pX - headR * 1.05}" y="${pTopY + headR * 2.3}" width="${headR * 2.1}" height="${pHeightPx * 0.41}" rx="2" fill="none" stroke="${p.muted}" stroke-width="1.3" />
+        <line x1="${pX - headR * 0.5}" y1="${pTopY + headR * 2.3 + pHeightPx * 0.41}" x2="${pX - headR * 0.5}" y2="${floorY}" stroke="${p.muted}" stroke-width="1.3" />
+        <line x1="${pX + headR * 0.5}" y1="${pTopY + headR * 2.3 + pHeightPx * 0.41}" x2="${pX + headR * 0.5}" y2="${floorY}" stroke="${p.muted}" stroke-width="1.3" />
+        <text x="${pX}" y="${floorY + 13}" text-anchor="middle" fill="${p.muted}" font-family="JetBrains Mono" font-size="8.5">1.70m</text>
+      `;
+    }
+
+    /* =====================================================================
+       V-02: 4/6/8 VIEWING DISTANCE RULE
+       ===================================================================== */
+    function set468Mode(mode) {
+      state.mode468 = mode;
+      const isRoom = mode === 'from-room';
+      document.getElementById('panel-468-room').classList.toggle('hidden', !isRoom);
+      document.getElementById('panel-468-screen').classList.toggle('hidden', isRoom);
+      document.getElementById('btn-468-room').className = isRoom
+        ? 'py-1.5 px-2 rounded-[5px] bg-surfaceLight dark:bg-surfaceDark text-inkLight dark:text-inkDark font-medium transition-colors'
+        : 'py-1.5 px-2 rounded-[5px] text-mutedLight dark:text-mutedDark hover:text-inkLight dark:hover:text-inkDark transition-colors';
+      document.getElementById('btn-468-screen').className = !isRoom
+        ? 'py-1.5 px-2 rounded-[5px] bg-surfaceLight dark:bg-surfaceDark text-inkLight dark:text-inkDark font-medium transition-colors'
+        : 'py-1.5 px-2 rounded-[5px] text-mutedLight dark:text-mutedDark hover:text-inkLight dark:hover:text-inkDark transition-colors';
+      calc468();
+    }
+
+    function parseAR(str) {
+      const parts = str.split(':').map(Number);
+      const rw = parts[0] || 16;
+      const rh = parts[1] || 9;
+      return { rw, rh, rd: Math.sqrt(rw * rw + rh * rh) };
+    }
+
+    function calc468() {
+      const { rh, rd } = parseAR(document.getElementById('r468-ar').value);
+      const sym = unitSym();
+      let refHeightM = 1.0;
+
+      if (state.mode468 === 'from-room') {
+        const distUser = Math.max(0.5, parseFloat(document.getElementById('r468-dist').value) || 6);
+        const distM = toMeters(distUser);
+
+        [4, 6, 8].forEach(factor => {
+          const reqHM = distM / factor;
+          const reqDiagIn = (reqHM * 100 / CM_PER_IN) * (rd / rh);
+          document.getElementById('r468-out-' + factor).textContent = `${Math.round(reqDiagIn)}" diag`;
+          document.getElementById('r468-sub-' + factor).textContent = `H: ${fromMeters(reqHM).toFixed(2)} ${sym}`;
+          if (factor === 6) refHeightM = reqHM;
+        });
+
+        const diag6 = Math.round(((distM / 6) * 100 / CM_PER_IN) * (rd / rh));
+        const sizes = [55, 65, 75, 86, 98, 105, 110, 136];
+        const suggested = sizes.find(s => s >= diag6 - 1) || null;
+        document.getElementById('r468-rec-banner').innerHTML = suggested
+          ? `<strong class="text-inkLight dark:text-inkDark font-medium">6× Recommendation:</strong> For a <span class="font-mono">${distUser} ${sym}</span> max viewing depth, specify at least an <strong class="text-inkLight dark:text-inkDark font-medium">${suggested}"</strong> commercial display (exact 6× minimum is ${diag6}").`
+          : `<strong class="text-inkLight dark:text-inkDark font-medium">Large Space Note:</strong> A <span class="font-mono">${distUser} ${sym}</span> depth requires a <strong class="text-inkLight dark:text-inkDark font-medium">${diag6}"</strong> diagonal—consider direct-view LED or projection.`;
+
+        document.getElementById('dash-v2').textContent = `6× · ${diag6}" @ ${distUser}${sym}`;
+      } else {
+        const diagIn = Math.max(10, parseFloat(document.getElementById('r468-diag').value) || 86);
+        const hM = (diagIn * CM_PER_IN / 100) * (rh / rd);
+        refHeightM = hM;
+
+        [4, 6, 8].forEach(factor => {
+          const maxDistM = hM * factor;
+          document.getElementById('r468-out-' + factor).textContent = `${fromMeters(maxDistM).toFixed(2)} ${sym}`;
+          document.getElementById('r468-sub-' + factor).textContent = `Max ${factor}× limit`;
+        });
+
+        document.getElementById('r468-rec-banner').innerHTML =
+          `<strong class="text-inkLight dark:text-inkDark font-medium">${diagIn}" Envelope:</strong> Active image height is <span class="font-mono">${(hM * 100).toFixed(1)} cm</span>. Keep presentation seating within <strong class="text-inkLight dark:text-inkDark font-medium">${fromMeters(hM * 6).toFixed(2)} ${sym}</strong> (6×) and analytical viewers within <strong class="text-inkLight dark:text-inkDark font-medium">${fromMeters(hM * 4).toFixed(2)} ${sym}</strong> (4×).`;
+
+        document.getElementById('dash-v2').textContent = `${diagIn}" · 6× max ${fromMeters(hM * 6).toFixed(1)}${sym}`;
+      }
+
+      document.getElementById('r468-closest').textContent = `Min 1st row (1.5H): ${fromMeters(refHeightM * 1.5).toFixed(2)} ${sym}`;
+      render468SVG(refHeightM, sym);
+    }
+
+    function render468SVG(hM, sym) {
+      const p = svgPalette();
+      const svg = document.getElementById('r468-svg');
+      const d4 = fromMeters(hM * 4).toFixed(1);
+      const d6 = fromMeters(hM * 6).toFixed(1);
+      const d8 = fromMeters(hM * 8).toFixed(1);
+
+      svg.innerHTML = `
+        <rect x="44" y="22" width="350" height="156" rx="4" fill="${p.softFill}" stroke="${p.line}" stroke-width="1.2" stroke-dasharray="4 3" />
+        <rect x="44" y="38" width="262" height="124" rx="4" fill="${p.accentFill}" stroke="${p.accent}" stroke-width="1.4" />
+        <rect x="44" y="56" width="174" height="88" rx="4" fill="${p.softFill}" stroke="${p.sub}" stroke-width="1.1" />
+        <line x1="34" y1="64" x2="34" y2="136" stroke="${p.accent}" stroke-width="4" />
+        <text x="26" y="103" text-anchor="end" fill="${p.accent}" font-family="JetBrains Mono" font-size="10">H</text>
+        <text x="210" y="103" text-anchor="end" fill="${p.ink}" font-family="JetBrains Mono" font-size="10">4× (${d4}${sym})</text>
+        <text x="298" y="152" text-anchor="end" fill="${p.accent}" font-family="JetBrains Mono" font-size="10" font-weight="500">6× (${d6}${sym})</text>
+        <text x="386" y="170" text-anchor="end" fill="${p.muted}" font-family="JetBrains Mono" font-size="10">8× (${d8}${sym})</text>
+      `;
+    }
+
+    /* =====================================================================
+       V-03: PROJECTION THROW DISTANCE
+       ===================================================================== */
+    function setThrowMode(mode) {
+      state.modeThrow = mode;
+      ['dist', 'ratio', 'size'].forEach(m => {
+        document.getElementById('btn-td-' + m).className = (m === mode)
+          ? 'py-1.5 px-2 rounded-[5px] bg-surfaceLight dark:bg-surfaceDark text-inkLight dark:text-inkDark font-medium transition-colors'
+          : 'py-1.5 px-2 rounded-[5px] text-mutedLight dark:text-mutedDark hover:text-inkLight dark:hover:text-inkDark transition-colors';
+      });
+      document.getElementById('td-diag-wrap').classList.toggle('hidden', mode === 'size');
+      document.getElementById('td-width-wrap').classList.toggle('hidden', mode === 'size');
+      document.getElementById('td-fixed-dist-wrap').classList.toggle('hidden', mode === 'dist');
+      document.getElementById('td-ratios-wrap').classList.toggle('hidden', mode === 'ratio');
+      calcThrow();
+    }
+
+    function syncThrowWidthFromDiag() {
+      const diagIn = Math.max(20, parseFloat(document.getElementById('td-diag').value) || 120);
+      const { rw, rd } = parseAR(document.getElementById('td-ar').value);
+      const widM = (diagIn * CM_PER_IN / 100) * (rw / rd);
+      document.getElementById('td-width').value = fromMeters(widM).toFixed(2);
+      calcThrow();
+    }
+
+    function syncThrowDiagFromWidth() {
+      const widUser = Math.max(0.3, parseFloat(document.getElementById('td-width').value) || 2.66);
+      const widM = toMeters(widUser);
+      const { rw, rd } = parseAR(document.getElementById('td-ar').value);
+      const diagIn = (widM * 100 / CM_PER_IN) * (rd / rw);
+      document.getElementById('td-diag').value = Math.round(diagIn);
+      calcThrow();
+    }
+
+    function classifyLens(r) {
+      if (r < 0.45) return 'Ultra-Short Throw';
+      if (r < 1.0) return 'Short Throw';
+      if (r <= 2.0) return 'Standard Zoom';
+      return 'Long Throw';
+    }
+
+    function calcThrow() {
+      const sym = unitSym();
+      const { rw, rh, rd } = parseAR(document.getElementById('td-ar').value);
+      const trMin = Math.max(0.15, parseFloat(document.getElementById('td-tr-min').value) || 1.2);
+      const trMax = Math.max(trMin, parseFloat(document.getElementById('td-tr-max').value) || 1.8);
+
+      let coneLeft = '';
+      let coneRight = '';
+
+      if (state.modeThrow === 'dist') {
+        const widUser = Math.max(0.3, parseFloat(document.getElementById('td-width').value) || 2.66);
+        const widM = toMeters(widUser);
+        const heiM = widM * (rh / rw);
+        const diagIn = (widM * 100 / CM_PER_IN) * (rd / rw);
+
+        const dMin = widUser * trMin;
+        const dMax = widUser * trMax;
+        const dMid = (dMin + dMax) / 2;
+
+        document.getElementById('td-res-label').textContent = 'Allowed Projector Throw Range';
+        document.getElementById('td-res-main').textContent = `${dMin.toFixed(2)} ${sym} – ${dMax.toFixed(2)} ${sym}`;
+        document.getElementById('td-res-sub').textContent = `Center-zoom sweet spot: ${dMid.toFixed(2)} ${sym}`;
+        document.getElementById('td-lens-class').textContent = classifyLens((trMin + trMax) / 2);
+        document.getElementById('td-dims-footer').textContent = `${Math.round(diagIn)}" diag · W ${widUser.toFixed(2)} ${sym} × H ${fromMeters(heiM).toFixed(2)} ${sym}`;
+        coneLeft = `${dMin.toFixed(2)}–${dMax.toFixed(2)} ${sym}`;
+        coneRight = `W: ${widUser.toFixed(2)}${sym}`;
+        document.getElementById('dash-v3').textContent = `${dMin.toFixed(2)} – ${dMax.toFixed(2)} ${sym}`;
+      } else if (state.modeThrow === 'ratio') {
+        const widUser = Math.max(0.3, parseFloat(document.getElementById('td-width').value) || 2.66);
+        const distUser = Math.max(0.3, parseFloat(document.getElementById('td-fixed-dist').value) || 4.0);
+        const reqTR = distUser / widUser;
+
+        document.getElementById('td-res-label').textContent = 'Required Optical Throw Ratio';
+        document.getElementById('td-res-main').textContent = `${reqTR.toFixed(2)} : 1`;
+        document.getElementById('td-res-sub').textContent = `Recommended zoom span: ${(reqTR * 0.9).toFixed(2)}:1 – ${(reqTR * 1.1).toFixed(2)}:1`;
+        document.getElementById('td-lens-class').textContent = classifyLens(reqTR);
+        document.getElementById('td-dims-footer').textContent = `Throw ${distUser.toFixed(2)} ${sym} ÷ Width ${widUser.toFixed(2)} ${sym} = ${reqTR.toFixed(2)}:1`;
+        coneLeft = `D: ${distUser.toFixed(2)} ${sym}`;
+        coneRight = `${reqTR.toFixed(2)}:1`;
+        document.getElementById('dash-v3').textContent = `Lens ${reqTR.toFixed(2)} : 1`;
+      } else {
+        const distUser = Math.max(0.3, parseFloat(document.getElementById('td-fixed-dist').value) || 4.0);
+        const wMin = distUser / trMax;
+        const wMax = distUser / trMin;
+        const diagMin = (toMeters(wMin) * 100 / CM_PER_IN) * (rd / rw);
+        const diagMax = (toMeters(wMax) * 100 / CM_PER_IN) * (rd / rw);
+
+        document.getElementById('td-res-label').textContent = 'Resulting Diagonal Image Range';
+        document.getElementById('td-res-main').textContent = `${Math.round(diagMin)}" – ${Math.round(diagMax)}" diag`;
+        document.getElementById('td-res-sub').textContent = `Width: ${wMin.toFixed(2)} ${sym} (tele) to ${wMax.toFixed(2)} ${sym} (wide)`;
+        document.getElementById('td-lens-class').textContent = classifyLens((trMin + trMax) / 2);
+        document.getElementById('td-dims-footer').textContent = `Fixed throw ${distUser.toFixed(2)} ${sym} @ ${trMin}:1–${trMax}:1`;
+        coneLeft = `D: ${distUser.toFixed(2)} ${sym}`;
+        coneRight = `${Math.round(diagMin)}"–${Math.round(diagMax)}"`;
+        document.getElementById('dash-v3').textContent = `${Math.round(diagMin)}" – ${Math.round(diagMax)}" diag`;
+      }
+
+      renderThrowSVG(coneLeft, coneRight);
+    }
+
+    function renderThrowSVG(leftText, rightText) {
+      const p = svgPalette();
+      const svg = document.getElementById('td-svg');
+      svg.innerHTML = `
+        <polygon points="94,100 348,34 348,166" fill="${p.accentFill}" stroke="${p.accent}" stroke-width="1.3" />
+        <line x1="94" y1="100" x2="348" y2="100" stroke="${p.muted}" stroke-width="1" stroke-dasharray="4 3" />
+        <rect x="36" y="85" width="50" height="30" rx="3" fill="none" stroke="${p.ink}" stroke-width="1.4" />
+        <rect x="86" y="93" width="8" height="14" fill="${p.accent}" />
+        <text x="61" y="129" text-anchor="middle" fill="${p.muted}" font-family="JetBrains Mono" font-size="8.5">LENS</text>
+        <line x1="350" y1="28" x2="350" y2="172" stroke="${p.ink}" stroke-width="3.5" />
+        <text x="224" y="92" text-anchor="middle" fill="${p.ink}" font-family="JetBrains Mono" font-size="10.5" font-weight="500">${leftText}</text>
+        <text x="358" y="103" text-anchor="start" fill="${p.accent}" font-family="JetBrains Mono" font-size="9.5">${rightText}</text>
+      `;
+    }
+
+    /* =====================================================================
+       A-01: DISTRIBUTED AUDIO CALCULATOR
+       ===================================================================== */
+    function setEarPreset(type) {
+      const meters = type === 'seated' ? 1.2 : 1.5;
+      document.getElementById('da-ear').value = fromMeters(meters).toFixed(2).replace(/\.00$/, '.0');
+      calcDistAudio();
+    }
+
+    function calcDistAudio() {
+      const sym = unitSym();
+      const lenU = Math.max(1, parseFloat(document.getElementById('da-len').value) || 12);
+      const widU = Math.max(1, parseFloat(document.getElementById('da-wid').value) || 8);
+      const ceilU = Math.max(1.5, parseFloat(document.getElementById('da-ceil').value) || 3.0);
+      const earU = Math.max(0, parseFloat(document.getElementById('da-ear').value) || 1.2);
+      const angleDeg = parseFloat(document.getElementById('da-angle').value) || 110;
+      const overlapFactor = parseFloat(document.getElementById('da-overlap').value) || 0.707;
+      const tapW = parseFloat(document.getElementById('da-tap').value) || 7.5;
+      const lineV = parseFloat(document.getElementById('da-line').value) || 100;
+
+      const warnEl = document.getElementById('da-warning');
+      if (ceilU <= earU + 0.3) {
+        warnEl.innerHTML = `<span class="text-accentLight dark:text-accentDark">Ceiling height must exceed listener ear height.</span>`;
+        return;
+      }
+
+      const hThrow = ceilU - earU;
+      const covRadius = hThrow * Math.tan((angleDeg / 2) * (Math.PI / 180));
+      const covDiam = covRadius * 2;
+      const spacing = Math.max(0.5, covDiam * overlapFactor);
+
+      const cols = Math.max(1, Math.ceil(lenU / spacing));
+      const rows = Math.max(1, Math.ceil(widU / spacing));
+      const totalSpk = cols * rows;
+
+      const totalTapW = totalSpk * tapW;
+      const minAmpW = Math.ceil(totalTapW * 1.25);
+      const currentA = totalTapW / lineV;
+
+      document.getElementById('da-out-qty').textContent = `${totalSpk} pcs`;
+      document.getElementById('da-out-grid').textContent = `${cols} × ${rows} grid · ~${(lenU / cols).toFixed(2)} ${sym}`;
+      document.getElementById('da-out-amp').textContent = `${minAmpW} W`;
+      document.getElementById('da-out-tapload').textContent = `${totalTapW.toFixed(1)}W tap · ${currentA.toFixed(2)}A @ ${lineV}V`;
+      document.getElementById('da-cone-label').textContent = `Cone Ø: ${covDiam.toFixed(2)} ${sym}`;
+      warnEl.textContent = `Wall offset: ${(lenU / (2 * cols)).toFixed(2)} ${sym} (L) × ${(widU / (2 * rows)).toFixed(2)} ${sym} (W)`;
+      document.getElementById('dash-a1').textContent = `${totalSpk} spk · ${minAmpW} W min`;
+
+      renderDistAudioSVG(lenU, widU, cols, rows, covRadius);
+    }
+
+    function renderDistAudioSVG(lenU, widU, cols, rows, radiusU) {
+      const p = svgPalette();
+      const svg = document.getElementById('da-svg');
+      const pad = 26;
+      const scale = Math.min((400 - pad * 2) / lenU, (240 - pad * 2) / widU);
+      const rW = lenU * scale;
+      const rH = widU * scale;
+      const ox = (400 - rW) / 2;
+      const oy = (240 - rH) / 2;
+      const radPx = radiusU * scale;
+
+      const drawCols = Math.min(cols, 14);
+      const drawRows = Math.min(rows, 10);
+      const dStepX = rW / drawCols;
+      const dStepY = rH / drawRows;
+
+      let nodes = '';
+      for (let r = 0; r < drawRows; r++) {
+        for (let c = 0; c < drawCols; c++) {
+          const cx = ox + dStepX * (c + 0.5);
+          const cy = oy + dStepY * (r + 0.5);
+          nodes += `
+            <circle cx="${cx}" cy="${cy}" r="${radPx}" fill="${p.accentFill}" stroke="${p.accent}" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 2" />
+            <circle cx="${cx}" cy="${cy}" r="2.3" fill="${p.ink}" />
+          `;
+        }
+      }
+
+      svg.innerHTML = `
+        <defs>
+          <clipPath id="rcp-clip">
+            <rect x="${ox}" y="${oy}" width="${rW}" height="${rH}" />
+          </clipPath>
+        </defs>
+        <rect x="${ox}" y="${oy}" width="${rW}" height="${rH}" fill="none" stroke="${p.ink}" stroke-width="1.3" />
+        <g clip-path="url(#rcp-clip)">${nodes}</g>
+        <text x="200" y="${oy - 8}" text-anchor="middle" fill="${p.muted}" font-family="JetBrains Mono" font-size="9">${lenU} × ${widU} ${unitSym()} · ${cols}×${rows} grid</text>
+      `;
+    }
+
+    /* =====================================================================
+       A-02: POWER AMPLIFIER REQUIREMENT
+       ===================================================================== */
+    function calcAmpPower() {
+      const sens = parseFloat(document.getElementById('ap-sens').value) || 90;
+      const rmsRating = Math.max(1, parseFloat(document.getElementById('ap-rms').value) || 150);
+      const distU = Math.max(0.3, parseFloat(document.getElementById('ap-dist').value) || 8.0);
+      const distM = toMeters(distU);
+      const targetAvg = parseFloat(document.getElementById('ap-target').value) || 82;
+      const headroom = parseFloat(document.getElementById('ap-headroom').value) || 10;
+      const spkOhm = parseFloat(document.getElementById('ap-ohm').value) || 8;
+      const nParallel = parseInt(document.getElementById('ap-parallel').value, 10) || 1;
+
+      const distLoss = 20 * Math.log10(Math.max(0.1, distM));
+      const reqCont1m = targetAvg + distLoss;
+      const reqPeak1m = targetAvg + headroom + distLoss;
+
+      const contWattsPerSpk = Math.pow(10, (reqCont1m - sens) / 10);
+      const peakWattsPerSpk = Math.pow(10, (reqPeak1m - sens) / 10);
+
+      const totalChannelPeakW = peakWattsPerSpk * nParallel;
+      const totalChannelContW = contWattsPerSpk * nParallel;
+      const totalOhm = spkOhm / nParallel;
+
+      const maxContSPL = sens + 10 * Math.log10(rmsRating) - distLoss;
+      const thermalPct = Math.min(999, (contWattsPerSpk / rmsRating) * 100);
+
+      const fmtW = w => w >= 1000 ? `${(w / 1000).toFixed(2)} kW` : (w >= 10 ? `${Math.ceil(w)} W` : `${w.toFixed(1)} W`);
+
+      document.getElementById('ap-out-peak').textContent = fmtW(totalChannelPeakW);
+      document.getElementById('ap-out-peak-sub').textContent = nParallel > 1
+        ? `${fmtW(peakWattsPerSpk)}/spk × ${nParallel}`
+        : `Peaks @ ${targetAvg + headroom} dB SPL`;
+
+      document.getElementById('ap-out-cont').textContent = fmtW(totalChannelContW);
+      document.getElementById('ap-out-cont-sub').textContent = `Path loss: -${distLoss.toFixed(1)} dB`;
+
+      const ohmBadge = document.getElementById('ap-ohm-badge');
+      ohmBadge.textContent = `${totalOhm.toFixed(1)} Ω Load`;
+      ohmBadge.className = totalOhm < 3.5
+        ? 'px-2 py-0.5 rounded border border-accentLight dark:border-accentDark text-accentLight dark:text-accentDark font-medium'
+        : 'px-2 py-0.5 rounded border border-lineLight dark:border-lineDark text-inkLight dark:text-inkDark';
+
+      document.getElementById('ap-cap-pct').textContent = `${thermalPct.toFixed(1)}% of RMS`;
+
+      const vuContainer = document.getElementById('ap-vu-segments');
+      if (vuContainer) {
+        const totalSegs = 20;
+        const litSegs = Math.min(totalSegs, Math.max(1, Math.ceil((thermalPct / 105) * totalSegs)));
+        let segHTML = '';
+        for (let i = 1; i <= totalSegs; i++) {
+          const isLit = i <= litSegs;
+          let cls = 'bg-lineLight/70 dark:bg-lineDark';
+          if (isLit) {
+            cls = i > 16
+              ? 'bg-accentLight dark:bg-accentDark'
+              : 'bg-inkLight/80 dark:bg-inkDark/85';
+          }
+          segHTML += `<div class="flex-1 rounded-[1.5px] ${cls} transition-colors"></div>`;
+        }
+        vuContainer.innerHTML = segHTML;
+      }
+
+      const progMin = Math.round(rmsRating * nParallel * 1.5);
+      const progMax = Math.round(rmsRating * nParallel * 2.0);
+      document.getElementById('ap-prog-match').textContent = `${progMin}W – ${progMax}W @ ${totalOhm.toFixed(0)}Ω`;
+      document.getElementById('ap-max-spl').textContent = `${maxContSPL.toFixed(1)} dB SPL`;
+
+      const recBox = document.getElementById('ap-rec-box');
+      if (contWattsPerSpk > rmsRating) {
+        recBox.innerHTML = `<strong class="text-accentLight dark:text-accentDark font-medium">Thermal overload:</strong> Continuous demand exceeds the speaker's ${rmsRating}W RMS rating. Choose a higher-sensitivity speaker or reduce throw distance.`;
+      } else if (totalOhm < 3.5) {
+        recBox.innerHTML = `<strong class="text-accentLight dark:text-accentDark font-medium">Low-impedance warning (${totalOhm.toFixed(1)} Ω):</strong> Verify the amplifier is rated for 2 Ω stability, or distribute cabinets across additional channels.`;
+      } else {
+        recBox.innerHTML = `<strong class="text-inkLight dark:text-inkDark font-medium">Safe operating match:</strong> Continuous load uses ${thermalPct.toFixed(1)}% of speaker thermal rating. Specify an amplifier rated ≥ <strong class="text-inkLight dark:text-inkDark font-medium">${fmtW(Math.max(totalChannelPeakW, progMin))} @ ${totalOhm.toFixed(0)}Ω</strong>.`;
+      }
+
+      document.getElementById('dash-a2').textContent = `${fmtW(totalChannelPeakW)} peak @ ${totalOhm.toFixed(1)} Ω`;
+    }
+
+    /* =====================================================================
+       A-03: SPL VS DISTANCE CALCULATOR
+       ===================================================================== */
+    function calcSPL() {
+      const sym = unitSym();
+      const refSens = parseFloat(document.getElementById('spl-ref-level').value) || 92;
+      const watts = Math.max(0.1, parseFloat(document.getElementById('spl-watts').value) || 1);
+      const d1 = Math.max(0.1, parseFloat(document.getElementById('spl-d1').value) || 1.0);
+      const d2 = Math.max(0.1, parseFloat(document.getElementById('spl-d2').value) || 10.0);
+      const noise = parseFloat(document.getElementById('spl-noise').value) || 42;
+
+      const splAtD1 = refSens + 10 * Math.log10(watts);
+      const distLoss = -20 * Math.log10(d2 / d1);
+      const splAtD2 = splAtD1 + distLoss;
+      const snr = splAtD2 - noise;
+
+      document.getElementById('spl-out-final').textContent = `${splAtD2.toFixed(1)} dB`;
+      document.getElementById('spl-out-1m').textContent = `${splAtD1.toFixed(1)} dB @ d₁`;
+      document.getElementById('spl-out-loss').textContent = `${distLoss >= 0 ? '+' : ''}${distLoss.toFixed(1)} dB`;
+      document.getElementById('spl-out-snr').textContent = `${snr >= 0 ? '+' : ''}${snr.toFixed(1)} dB`;
+
+      const gradeEl = document.getElementById('spl-out-grade');
+      if (snr >= 25) gradeEl.textContent = 'Excellent SNR';
+      else if (snr >= 15) gradeEl.textContent = 'Good Speech';
+      else if (snr >= 10) gradeEl.textContent = 'Marginal';
+      else gradeEl.textContent = 'Masked by Noise';
+
+      document.getElementById('dash-a3').textContent = `${splAtD2.toFixed(1)} dB · SNR ${snr >= 0 ? '+' : ''}${snr.toFixed(1)}`;
+      renderSPLChart(splAtD1, d1, d2, splAtD2, noise, sym);
+    }
+
+    function renderSPLChart(splD1, d1, d2, splD2, noise, sym) {
+      const p = svgPalette();
+      const svg = document.getElementById('spl-svg');
+      const maxDist = Math.max(d2 * 1.35, d1 * 4);
+      const minDB = Math.min(noise - 10, splD2 - 12);
+      const maxDB = Math.max(splD1 + 6, noise + 30);
+
+      const x0 = 42, x1 = 408, y0 = 18, y1 = 182;
+      const mapX = d => x0 + ((d - d1) / Math.max(0.1, maxDist - d1)) * (x1 - x0);
+      const mapY = db => y1 - ((db - minDB) / Math.max(10, maxDB - minDB)) * (y1 - y0);
+
+      let pathD = '';
+      const steps = 36;
+      for (let i = 0; i <= steps; i++) {
+        const d = d1 + (i / steps) * (maxDist - d1);
+        const spl = splD1 - 20 * Math.log10(d / d1);
+        const px = mapX(d).toFixed(1);
+        const py = Math.min(y1, Math.max(y0, mapY(spl))).toFixed(1);
+        pathD += (i === 0 ? `M ${px} ${py}` : ` L ${px} ${py}`);
+      }
+
+      const yNoise = Math.min(y1, Math.max(y0, mapY(noise)));
+      const yTargetSNR = Math.min(y1, Math.max(y0, mapY(noise + 15)));
+      const tx = Math.min(x1, Math.max(x0, mapX(d2)));
+      const ty = Math.min(y1, Math.max(y0, mapY(splD2)));
+
+      svg.innerHTML = `
+        <line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="${p.line}" stroke-width="1.2" />
+        <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="${p.line}" stroke-width="1.2" />
+        <line x1="${x0}" y1="${yNoise}" x2="${x1}" y2="${yNoise}" stroke="${p.muted}" stroke-width="1" stroke-dasharray="4 3" />
+        <text x="${x1 - 4}" y="${yNoise - 4}" text-anchor="end" fill="${p.muted}" font-family="JetBrains Mono" font-size="8.5">Noise floor (${noise} dBA)</text>
+        <line x1="${x0}" y1="${yTargetSNR}" x2="${x1}" y2="${yTargetSNR}" stroke="${p.sub}" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="2 3" />
+        <text x="${x1 - 4}" y="${yTargetSNR - 4}" text-anchor="end" fill="${p.sub}" font-family="JetBrains Mono" font-size="8.5">+15 dB speech min (${noise + 15} dB)</text>
+        <path d="${pathD}" fill="none" stroke="${p.ink}" stroke-width="1.8" />
+        <line x1="${tx}" y1="${ty}" x2="${tx}" y2="${y1}" stroke="${p.accent}" stroke-width="1" stroke-dasharray="3 2" />
+        <circle cx="${tx}" cy="${ty}" r="4" fill="${p.accent}" />
+        <text x="${Math.min(x1 - 48, Math.max(x0 + 44, tx))}" y="${Math.max(26, ty - 9)}" text-anchor="middle" fill="${p.accent}" font-family="JetBrains Mono" font-size="9.5" font-weight="500">${splD2.toFixed(1)} dB @ ${d2}${sym}</text>
+        <text x="${x0}" y="198" text-anchor="middle" fill="${p.muted}" font-family="JetBrains Mono" font-size="8.5">${d1}${sym}</text>
+        <text x="${x1}" y="198" text-anchor="end" fill="${p.muted}" font-family="JetBrains Mono" font-size="8.5">${maxDist.toFixed(1)}${sym}</text>
+        <text x="${x0 - 6}" y="${y0 + 8}" text-anchor="end" fill="${p.muted}" font-family="JetBrains Mono" font-size="8.5">${Math.round(maxDB)}</text>
+        <text x="${x0 - 6}" y="${y1}" text-anchor="end" fill="${p.muted}" font-family="JetBrains Mono" font-size="8.5">${Math.round(minDB)}</text>
+      `;
+    }
+
+    /* Clipboard Spec Sheet Export (Utility-only, zero branding clutter) */
+    function copySummary(tool) {
+      let summary = '';
+      if (tool === 'screen-size') {
+        summary = `Screen Size (${document.getElementById('ss-ar-w').value}:${document.getElementById('ss-ar-h').value})\nDiagonal: ${document.getElementById('ss-diag-in').value}" (${document.getElementById('ss-diag-cm').value} cm)\nWidth: ${document.getElementById('ss-width-cm').value} cm (${document.getElementById('ss-width-in').value}")\nHeight: ${document.getElementById('ss-height-cm').value} cm (${document.getElementById('ss-height-in').value}")`;
+      } else if (tool === 'rule-468') {
+        summary = `4/6/8 Viewing Rule (${document.getElementById('r468-ar').value})\n4x Analytical: ${document.getElementById('r468-out-4').textContent}\n6x Presentation: ${document.getElementById('r468-out-6').textContent}\n8x General Video: ${document.getElementById('r468-out-8').textContent}`;
+      } else if (tool === 'throw-distance') {
+        summary = `Projection Throw\n${document.getElementById('td-res-label').textContent}: ${document.getElementById('td-res-main').textContent}\n${document.getElementById('td-res-sub').textContent}\n${document.getElementById('td-dims-footer').textContent}`;
+      } else if (tool === 'distributed-audio') {
+        summary = `Distributed Ceiling Audio\nSpeakers: ${document.getElementById('da-out-qty').textContent} (${document.getElementById('da-out-grid').textContent})\n${document.getElementById('da-cone-label').textContent}\nMin Amp (+25% Headroom): ${document.getElementById('da-out-amp').textContent} (${document.getElementById('da-out-tapload').textContent})`;
+      } else if (tool === 'amp-power') {
+        summary = `Amplifier Power Requirement\nPeak Power: ${document.getElementById('ap-out-peak').textContent}\nContinuous Avg: ${document.getElementById('ap-out-cont').textContent}\nLoad: ${document.getElementById('ap-ohm-badge').textContent}`;
+      } else if (tool === 'spl-distance') {
+        summary = `SPL vs Distance\nListener SPL: ${document.getElementById('spl-out-final').textContent} (${document.getElementById('spl-out-loss').textContent})\nSpeech SNR: ${document.getElementById('spl-out-snr').textContent} (${document.getElementById('spl-out-grade').textContent})`;
+      }
+      copyTextToClipboard(summary, 'Copied specification ✓');
+    }
+
+    function refreshAllCalculations() {
+      calcScreenFrom(state.ssLastEdited);
+      calc468();
+      calcThrow();
+      calcDistAudio();
+      calcAmpPower();
+      calcSPL();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncThemeButtons();
+      updateUnitUI();
+      set468Mode('from-room');
+      setThrowMode('dist');
+      switchTool('overview');
+      refreshAllCalculations();
+    });
+  </script>
+</body>
+</html>
